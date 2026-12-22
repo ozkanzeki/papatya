@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Derya'ya... | Mutlu Yıllar</title>
+  <title>Derya'ya... Yılbaşı Sürprizi</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -11,15 +11,15 @@
   <!-- Google Fonts: Romantic Serif & Clean Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-deep: #060d1f;
-      --bg-mid: #0c1a38;
-      --gold: #f5d27b;
-      --gold-soft: rgba(245, 210, 123, 0.35);
-      --gold-glow: rgba(245, 210, 123, 0.18);
+      --bg-deep: #071024;
+      --bg-mid: #0d1c3d;
+      --gold: #f5c86b;
+      --gold-bright: #ffd98a;
+      --gold-soft: rgba(245, 200, 107, 0.35);
       --text-cream: #fbf6eb;
     }
 
@@ -34,60 +34,52 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #13254c 0%, #071024 45%, #040812 100%);
+      background: radial-gradient(circle at 20% 20%, #13254c 0%, var(--bg-mid) 40%, var(--bg-deep) 100%);
       color: var(--text-cream);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Inter', sans-serif;
     }
 
     .font-romantic {
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Background Canvas for Snow & Golden Dust */
+    /* Full-screen ambient canvas (Snow, Daisy Petals, Golden Sparkles) */
     #ambiance-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
     }
 
-    /* Soft Bokeh Orbs */
+    /* Subtle floating bokeh orbs */
     .bokeh {
       position: fixed;
       border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.25;
+      filter: blur(75px);
+      opacity: 0.22;
       pointer-events: none;
-      z-index: 0;
+      z-index: 1;
       animation: floatBokeh 18s ease-in-out infinite alternate;
     }
     .bokeh-1 {
-      width: 320px; height: 320px;
-      background: #f5d27b;
+      width: 300px; height: 300px;
+      background: var(--gold);
       top: -80px; left: -60px;
     }
     .bokeh-2 {
-      width: 380px; height: 380px;
-      background: #3b5998;
-      bottom: -100px; right: -80px;
-      animation-delay: -5s;
+      width: 360px; height: 360px;
+      background: #2b4c8c;
+      bottom: -90px; right: -70px;
+      animation-delay: -6s;
     }
-    .bokeh-3 {
-      width: 240px; height: 240px;
-      background: #e8b86d;
-      top: 45%; left: 55%;
-      opacity: 0.14;
-      animation-delay: -9s;
-    }
-
     @keyframes floatBokeh {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, -25px) scale(1.12); }
+      100% { transform: translate(32px, -24px) scale(1.12); }
     }
 
-    /* Screen Transitions */
+    /* Screen transitions */
     .screen {
       position: fixed;
       inset: 0;
@@ -96,13 +88,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: 1.25rem;
       opacity: 0;
       visibility: hidden;
       transform: translateY(18px) scale(0.98);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-                  visibility 0.85s;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.8s;
     }
     .screen.active {
       opacity: 1;
@@ -112,262 +104,224 @@
 
     /* Glass Card */
     .glass-card {
-      background: rgba(10, 20, 44, 0.58);
+      background: rgba(10, 22, 48, 0.62);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(245, 210, 123, 0.22);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 200, 107, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       border-radius: 1.75rem;
     }
 
-    /* Gold Button */
+    /* Warm Gold Button */
     .btn-gold {
-      background: linear-gradient(135deg, #f7dc8e 0%, #dfb156 50%, #c9963b 100%);
-      color: #0b152c;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 55%, #d69e36 100%);
+      color: #091328;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      box-shadow: 0 10px 28px rgba(223, 177, 86, 0.32);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(245, 200, 107, 0.32);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(223, 177, 86, 0.45);
+      box-shadow: 0 14px 34px rgba(245, 200, 107, 0.45);
     }
     .btn-gold:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
-    /* Shake Animation on Wrong Answer */
+    /* Romantic Input */
+    .romantic-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 200, 107, 0.38);
+      color: var(--text-cream);
+      text-align: center;
+      font-size: 1.4rem;
+      letter-spacing: 0.14em;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .romantic-input:focus {
+      outline: none;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 4px rgba(245, 200, 107, 0.16);
+    }
+
+    /* Flower Choice Pills */
+    .flower-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 200, 107, 0.26);
+      transition: all 0.28s ease;
+    }
+    .flower-pill:hover, .flower-pill.selected {
+      background: rgba(245, 200, 107, 0.2);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(245, 200, 107, 0.2);
+    }
+
+    /* Shake Animation */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
       40%, 80% { transform: translateX(8px); }
     }
     .shake {
-      animation: shake 0.45s ease;
+      animation: shake 0.42s ease;
     }
 
-    /* Sparkle Burst */
-    .sparkle-particle {
+    /* Sparkle / Confetti Burst Particle */
+    .burst-particle {
       position: fixed;
-      width: 6px;
-      height: 6px;
       border-radius: 50%;
-      background: #f7dc8e;
-      box-shadow: 0 0 10px #f7dc8e;
       pointer-events: none;
       z-index: 60;
-      animation: burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: burstOut 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    @keyframes burst {
+    @keyframes burstOut {
       0% { transform: translate(0, 0) scale(1); opacity: 1; }
       100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
     }
 
-    /* Inputs */
-    .romantic-input {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(245, 210, 123, 0.35);
-      color: #fbf6eb;
-      text-align: center;
-      font-size: 1.45rem;
-      letter-spacing: 0.16em;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .romantic-input:focus {
-      outline: none;
-      border-color: #f5d27b;
-      box-shadow: 0 0 0 4px rgba(245, 210, 123, 0.15);
-    }
-
-    /* Selectable Flower Pill */
-    .flower-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 210, 123, 0.25);
-      transition: all 0.3s ease;
-    }
-    .flower-pill:hover, .flower-pill.selected {
-      background: rgba(245, 210, 123, 0.18);
-      border-color: #f5d27b;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(245, 210, 123, 0.18);
-    }
-
-    /* --- GRAND FINALE: Unified Lyrics & Floating Memories Stage --- */
+    /* ================= GRAND FINALE ================= */
     #screen-finale {
       padding: 0;
       justify-content: space-between;
       overflow: hidden;
     }
 
-    /* Optional Background Video Layer */
-    #bg-video {
+    /* Fullscreen Crossfading Ken Burns Background */
+    #bg-stage {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      filter: blur(1px) brightness(0.45) saturate(1.1);
-      transition: opacity 1.2s ease;
-      z-index: 2;
-      pointer-events: none;
-    }
-    #bg-video.visible {
-      opacity: 0.55;
-    }
-
-    /* Floating Memories Layer (Polaroids / Soft Cards) */
-    #memories-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
+      background: var(--bg-deep);
+    }
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      filter: blur(8px) brightness(0.36) saturate(1.12);
+      transition: opacity 1.8s ease-in-out;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .bg-slide.active {
+      opacity: 1;
+      animation: kenBurns 12s ease-in-out forwards;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
     }
 
-    .memory-frame {
-      position: absolute;
-      border-radius: 16px;
-      padding: 8px 8px 26px 8px;
-      background: rgba(255, 252, 245, 0.11);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(245, 210, 123, 0.28);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      will-change: transform, opacity;
-      animation: driftMemory var(--dur, 20s) linear infinite;
-      animation-delay: var(--delay, 0s);
+    /* Vignette Overlay */
+    .finale-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(7, 16, 36, 0.12) 0%, rgba(4, 9, 22, 0.82) 100%),
+        linear-gradient(to bottom, rgba(4, 9, 22, 0.88) 0%, rgba(4, 9, 22, 0.15) 22%, rgba(4, 9, 22, 0.15) 68%, rgba(4, 9, 22, 0.94) 100%);
     }
-    .memory-frame img {
+
+    /* Floating Polaroid Memory Frame */
+    .polaroid-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      flex: 1;
+      padding: 0.5rem 1.25rem;
+      min-height: 0;
+    }
+
+    .polaroid-card {
+      position: relative;
+      width: min(76vw, 310px);
+      height: min(44vh, 360px);
+      padding: 10px 10px 36px 10px;
+      border-radius: 18px;
+      background: rgba(255, 250, 240, 0.94);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.58),
+        0 0 38px rgba(245, 200, 107, 0.22);
+      animation: floatPolaroid 6.5s ease-in-out infinite;
+      transition: transform 0.6s ease;
+    }
+    @keyframes floatPolaroid {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    .polaroid-img-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d1c3d;
+    }
+    .polaroid-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 10px;
-      display: block;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.9s ease, transform 1.2s ease;
     }
-    .memory-placeholder {
+    .polaroid-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Karaoke Lyrics Display */
+    .lyrics-box {
+      position: relative;
+      z-index: 10;
       width: 100%;
-      height: 100%;
-      border-radius: 10px;
+      max-width: 680px;
+      padding: 0.5rem 1.25rem 0.75rem 1.25rem;
+      text-align: center;
+      min-height: 5.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 0.75rem;
-      color: rgba(251, 246, 235, 0.88);
     }
-    .memory-caption {
+    .lyric-current {
       font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 0.85rem;
-      color: rgba(245, 210, 123, 0.85);
-      text-align: center;
-      margin-top: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    @keyframes driftMemory {
-      0% {
-        transform: translate3d(0, 110vh, 0) rotate(var(--rot-start, -6deg)) scale(0.92);
-        opacity: 0;
-      }
-      12% {
-        opacity: var(--max-opacity, 0.55);
-      }
-      50% {
-        transform: translate3d(var(--sway, 28px), 42vh, 0) rotate(var(--rot-mid, 4deg)) scale(1);
-        opacity: var(--max-opacity, 0.55);
-      }
-      88% {
-        opacity: var(--max-opacity, 0.55);
-      }
-      100% {
-        transform: translate3d(calc(var(--sway, 28px) * -0.5), -35vh, 0) rotate(var(--rot-end, -5deg)) scale(1.06);
-        opacity: 0;
-      }
-    }
-
-    /* Dark Vignette Overlay so lyrics always stay crisp */
-    .finale-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at center, rgba(6, 13, 31, 0.25) 0%, rgba(4, 8, 18, 0.78) 100%),
-        linear-gradient(to bottom, rgba(4, 8, 18, 0.85) 0%, rgba(4, 8, 18, 0.1) 24%, rgba(4, 8, 18, 0.1) 72%, rgba(4, 8, 18, 0.92) 100%);
-    }
-
-    /* Lyrics Container */
-    #lyrics-wrapper {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 720px;
-      flex: 1;
-      overflow-y: auto;
-      padding: 28vh 1.5rem 22vh 1.5rem;
-      scroll-behavior: smooth;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%);
-    }
-    #lyrics-wrapper::-webkit-scrollbar {
-      display: none;
-    }
-
-    .lyric-line {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.5rem, 5.2vw, 2.35rem);
-      line-height: 1.45;
-      text-align: center;
-      color: rgba(251, 246, 235, 0.32);
-      margin: 1.1rem 0;
-      padding: 0.25rem 0.5rem;
-      cursor: pointer;
-      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: scale(0.95);
-    }
-    .lyric-line.past {
-      color: rgba(251, 246, 235, 0.42);
-    }
-    .lyric-line.active {
-      color: #fff6df;
+      font-size: clamp(1.45rem, 5vw, 2.2rem);
       font-weight: 600;
       font-style: italic;
-      transform: scale(1.06);
-      text-shadow: 0 0 24px rgba(245, 210, 123, 0.55), 0 0 48px rgba(245, 210, 123, 0.25);
+      color: #fff6df;
+      line-height: 1.3;
+      text-shadow: 0 0 22px rgba(245, 200, 107, 0.55), 0 2px 10px rgba(0, 0, 0, 0.75);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .lyric-next {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 3.6vw, 1.35rem);
+      color: rgba(251, 246, 235, 0.45);
+      margin-top: 0.25rem;
+      transition: opacity 0.45s ease;
     }
 
-    /* Closing New Year Note */
-    #closing-note {
-      margin-top: 3.5rem;
-      padding: 2rem 1.5rem;
-      border-radius: 1.5rem;
-      background: rgba(12, 26, 56, 0.55);
-      border: 1px solid rgba(245, 210, 123, 0.32);
-      backdrop-filter: blur(12px);
-      text-align: center;
-      opacity: 0.35;
-      transition: opacity 1.2s ease, transform 1.2s ease, box-shadow 1.2s ease;
-    }
-    #closing-note.revealed {
-      opacity: 1;
-      transform: scale(1.02);
-      box-shadow: 0 0 40px rgba(245, 210, 123, 0.22);
-    }
-
-    /* Custom Range Slider */
+    /* Range Slider */
     input[type="range"].gold-slider {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
       outline: none;
     }
     input[type="range"].gold-slider::-webkit-slider-thumb {
@@ -376,64 +330,33 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #f5d27b;
-      box-shadow: 0 0 10px rgba(245, 210, 123, 0.7);
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(245, 200, 107, 0.75);
       cursor: pointer;
-    }
-
-    /* Countdown Number */
-    @keyframes countPop {
-      0% { transform: scale(0.5); opacity: 0; }
-      30% { transform: scale(1.1); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .count-pop {
-      animation: countPop 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Settings Drawer */
-    #media-drawer {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(2, 6, 16, 0.75);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-    #media-drawer.open {
-      opacity: 1;
-      visibility: visible;
     }
   </style>
 </head>
 <body>
 
-  <!-- Ambient Bokeh Orbs -->
+  <!-- Ambient Bokeh -->
   <div class="bokeh bokeh-1"></div>
   <div class="bokeh bokeh-2"></div>
-  <div class="bokeh bokeh-3"></div>
 
-  <!-- Snow & Golden Dust Canvas -->
+  <!-- Full-screen Canvas: Snow, Daisy Petals & Golden Sparkles -->
   <canvas id="ambiance-canvas"></canvas>
 
-  <!-- Step Progress Indicator (Hidden on Finale) -->
+  <!-- Step Progress Dots -->
   <div id="step-dots" class="fixed top-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 opacity-0 transition-opacity duration-500">
     <span class="dot w-2 h-2 rounded-full bg-amber-300/30 transition-all duration-300"></span>
     <span class="dot w-2 h-2 rounded-full bg-amber-300/30 transition-all duration-300"></span>
     <span class="dot w-2 h-2 rounded-full bg-amber-300/30 transition-all duration-300"></span>
   </div>
 
-  <!-- ================= SCREEN 1: WELCOME ================= -->
+  <!-- ================= STAGE 1: OPENING / ENVELOPE ================= -->
   <section id="screen-welcome" class="screen active text-center">
     <div class="glass-card w-full max-w-md p-8 sm:p-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-300/10 border border-amber-300/25 text-amber-200 text-xs tracking-widest uppercase mb-6">
-        <span>✦</span> Yeni Yıl Sürprizi <span>✦</span>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-300/10 border border-amber-300/25 text-amber-200 text-[11px] tracking-widest uppercase mb-6">
+        <span>✦</span> 2027'ye Özel <span>✦</span>
       </div>
 
       <h1 class="font-romantic text-5xl sm:text-6xl font-semibold text-amber-200 italic mb-4 drop-shadow-lg">
@@ -441,20 +364,16 @@
       </h1>
 
       <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed font-light mb-8">
-        Birlikte biriktirdiğimiz anılardan ve sadece senin için hazırladığım bir sürprizden oluşan küçük bir yılbaşı yolculuğu.
+        2027'ye girerken, birlikte biriktirdiğimiz anılardan ve sadece senin için hazırladığım bir şarkıdan oluşan küçük bir yolculuk.
       </p>
 
       <button id="btn-start" class="btn-gold w-full py-4 rounded-2xl text-sm uppercase tracking-widest">
-        Yolculuğa Başla
+        Sürprizi Aç
       </button>
-
-      <p class="mt-6 text-xs text-amber-200/50 italic font-romantic text-base">
-        — Zeki
-      </p>
     </div>
   </section>
 
-  <!-- ================= SCREEN 2: LOCK 1 (DATE) ================= -->
+  <!-- ================= STAGE 2: LOCK 1 (DATE) ================= -->
   <section id="screen-lock1" class="screen text-center">
     <div id="card-lock1" class="glass-card w-full max-w-md p-8 sm:p-10">
       <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-amber-300/15 border border-amber-300/30 flex items-center justify-center text-amber-200">
@@ -463,7 +382,7 @@
         </svg>
       </div>
 
-      <p class="text-xs uppercase tracking-widest text-amber-300/70 mb-2">1. Kilit</p>
+      <p class="text-[11px] uppercase tracking-widest text-amber-300/75 mb-2">1. Kilit</p>
       <h2 class="font-romantic text-3xl sm:text-4xl text-amber-100 leading-snug mb-6">
         Her şeyin başladığı, kalbimi sana teslim ettiğim o gün...
       </h2>
@@ -473,12 +392,12 @@
         type="text"
         inputmode="numeric"
         maxlength="10"
-        placeholder="GG.AA.YYYY"
+        placeholder="04.05.2023"
         class="romantic-input w-full py-3.5 px-4 rounded-2xl mb-4"
         autocomplete="off"
       />
 
-      <p id="hint-lock1" class="text-xs text-amber-200/80 min-h-[1.25rem] mb-5 italic transition-opacity duration-300"></p>
+      <p id="hint-lock1" class="text-xs text-amber-200/85 min-h-[1.25rem] mb-5 italic"></p>
 
       <button id="btn-check-date" class="btn-gold w-full py-3.5 rounded-2xl text-sm uppercase tracking-widest">
         Kilidi Aç
@@ -486,7 +405,7 @@
     </div>
   </section>
 
-  <!-- ================= SCREEN 3: LOCK 2 (TIME) ================= -->
+  <!-- ================= STAGE 3: LOCK 2 (TIME) ================= -->
   <section id="screen-lock2" class="screen text-center">
     <div id="card-lock2" class="glass-card w-full max-w-md p-8 sm:p-10">
       <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-amber-300/15 border border-amber-300/30 flex items-center justify-center text-amber-200">
@@ -495,9 +414,9 @@
         </svg>
       </div>
 
-      <p class="text-xs uppercase tracking-widest text-amber-300/70 mb-2">2. Kilit</p>
+      <p class="text-[11px] uppercase tracking-widest text-amber-300/75 mb-2">2. Kilit</p>
       <h2 class="font-romantic text-3xl sm:text-4xl text-amber-100 leading-snug mb-6">
-        Kahvemizi yudumlarken "Tamam, deneyelim" dediğin o tam an...
+        Kahvemizi yudumlarken 'Tamam, deneyelim' dediğin o tam an...
       </h2>
 
       <input
@@ -510,7 +429,7 @@
         autocomplete="off"
       />
 
-      <p id="hint-lock2" class="text-xs text-amber-200/80 min-h-[1.25rem] mb-5 italic transition-opacity duration-300"></p>
+      <p id="hint-lock2" class="text-xs text-amber-200/85 min-h-[1.25rem] mb-5 italic"></p>
 
       <button id="btn-check-time" class="btn-gold w-full py-3.5 rounded-2xl text-sm uppercase tracking-widest">
         Devam Et
@@ -518,14 +437,14 @@
     </div>
   </section>
 
-  <!-- ================= SCREEN 4: LOCK 3 (FLOWER) ================= -->
+  <!-- ================= STAGE 4: LOCK 3 (SONG CLUE) ================= -->
   <section id="screen-lock3" class="screen text-center">
     <div id="card-lock3" class="glass-card w-full max-w-md p-8 sm:p-10">
       <div class="w-12 h-12 mx-auto mb-5 rounded-full bg-amber-300/15 border border-amber-300/30 flex items-center justify-center text-amber-200 text-2xl">
         ✿
       </div>
 
-      <p class="text-xs uppercase tracking-widest text-amber-300/70 mb-2">Son Kilit</p>
+      <p class="text-[11px] uppercase tracking-widest text-amber-300/75 mb-2">Son Kilit</p>
       <h2 class="font-romantic text-3xl sm:text-4xl text-amber-100 leading-snug mb-6">
         Yüreğin hangi çiçek gibi, gökkuşağı renklerinde?
       </h2>
@@ -537,135 +456,161 @@
         <button class="flower-pill py-3.5 rounded-2xl text-sm font-medium text-amber-100" data-flower="Orkide">🌸 Orkide</button>
       </div>
 
-      <p id="hint-lock3" class="text-xs text-amber-200/80 min-h-[1.25rem] italic"></p>
+      <p id="hint-lock3" class="text-xs text-amber-200/85 min-h-[1.25rem] italic"></p>
     </div>
   </section>
 
-  <!-- ================= SCREEN 5: COUNTDOWN ================= -->
-  <section id="screen-countdown" class="screen text-center">
-    <p class="text-xs uppercase tracking-[0.3em] text-amber-200/70 mb-4">Sürprizin Hazır...</p>
-    <div id="countdown-num" class="font-romantic text-8xl sm:text-9xl font-semibold text-amber-200 drop-shadow-2xl">3</div>
-  </section>
-
-  <!-- ================= SCREEN 6: GRAND FINALE ================= -->
+  <!-- ================= STAGE 5: GRAND FINALE ================= -->
   <section id="screen-finale" class="screen">
-    <!-- Optional Background Video Layer -->
-    <video id="bg-video" muted loop playsinline></video>
+    <!-- Fullscreen Ken Burns Background Slides -->
+    <div id="bg-stage">
+      <img id="bg-img-a" class="bg-slide active" alt="" />
+      <img id="bg-img-b" class="bg-slide" alt="" />
+    </div>
 
-    <!-- Floating Memory Frames Layer -->
-    <div id="memories-stage"></div>
-
-    <!-- Cinematic Vignette -->
+    <!-- Vignette -->
     <div class="finale-vignette"></div>
 
-    <!-- Top Header -->
-    <header class="relative z-20 w-full flex items-center justify-between px-5 pt-5 pb-2">
+    <!-- Top Bar -->
+    <header class="relative z-20 w-full flex items-center justify-between px-5 pt-4 pb-1">
       <div>
-        <p class="text-[10px] uppercase tracking-[0.25em] text-amber-300/75">Özel Şarkın</p>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300/80">Özel Şarkın</p>
         <h3 class="font-romantic text-xl sm:text-2xl text-amber-100 italic leading-tight">Sevmeyi Öğrendiğim Kadın</h3>
       </div>
-
-      <button
-        id="btn-open-drawer"
-        title="Şarkı / Anı Fotoğraflarını veya Videoyu Ekle"
-        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/25 flex items-center justify-center text-amber-200 transition"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-        </svg>
-      </button>
+      <div id="photo-counter" class="px-3 py-1 rounded-full bg-white/10 border border-amber-200/25 text-amber-200 text-xs font-medium tabular-nums backdrop-blur-md">
+        1 / 64
+      </div>
     </header>
 
-    <!-- Scrolling Lyrics Stage -->
-    <div id="lyrics-wrapper">
-      <div id="lyrics-container"></div>
-
-      <div id="closing-note">
-        <p class="text-xs uppercase tracking-[0.25em] text-amber-300/75 mb-3">✦ Mutlu Yıllar ✦</p>
-        <p class="font-romantic text-2xl sm:text-3xl italic text-amber-100 leading-relaxed">
-          "Yeni yılımız, birlikte geçireceğimiz en güzel anıların başlangıcı olsun. Seni çok seviyorum."
+    <!-- Floating Polaroid Memory Frame -->
+    <div class="polaroid-wrap">
+      <div class="polaroid-card">
+        <div class="polaroid-img-box">
+          <img id="fg-img-a" class="polaroid-img active" alt="Anımız" />
+          <img id="fg-img-b" class="polaroid-img" alt="Anımız" />
+        </div>
+        <p class="font-romantic italic text-center text-[#3a2f1d] text-base mt-1.5 tracking-wide">
+          Derya &amp; Zeki • 04.05.2023
         </p>
-        <p class="mt-4 text-sm text-amber-200/80 font-medium tracking-widest">— Zeki</p>
       </div>
     </div>
 
-    <!-- Bottom Floating Audio Player -->
-    <footer class="relative z-20 w-full max-w-xl mx-auto px-5 pb-6 pt-3">
-      <div class="glass-card px-5 py-4 flex flex-col gap-3">
+    <!-- Synchronized Karaoke Lyrics -->
+    <div class="lyrics-box">
+      <p id="lyric-current" class="lyric-current">Derya... sevilerek sevmeyi</p>
+      <p id="lyric-next" class="lyric-next">Ben senin yanında öğrendim</p>
+    </div>
+
+    <!-- Minimal Audio & Photo Controls -->
+    <footer class="relative z-20 w-full max-w-lg mx-auto px-4 pb-5 pt-1">
+      <div class="glass-card px-4 py-3.5 flex flex-col gap-2.5">
         <!-- Progress Bar -->
         <div class="flex items-center gap-3">
-          <span id="time-current" class="text-[11px] text-amber-200/75 w-9 text-right tabular-nums">0:00</span>
+          <span id="time-current" class="text-[11px] text-amber-200/80 w-9 text-right tabular-nums">0:00</span>
           <input id="seek-bar" type="range" min="0" max="100" value="0" step="0.1" class="gold-slider flex-1" />
-          <span id="time-total" class="text-[11px] text-amber-200/75 w-9 tabular-nums">3:00</span>
+          <span id="time-total" class="text-[11px] text-amber-200/80 w-9 tabular-nums">2:15</span>
         </div>
 
-        <!-- Controls -->
-        <div class="flex items-center justify-between">
-          <label class="cursor-pointer text-[11px] text-amber-200/75 hover:text-amber-200 transition flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 11-.99-3.467l2.31-.66a2.25 2.25 0 001.632-2.163zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 01-1.632 2.163l-1.32.377a1.803 1.803 0 01-.99-3.467l2.31-.66A2.25 2.25 0 009 15.553z" />
+        <!-- Controls Row -->
+        <div class="flex items-center justify-between gap-2">
+          <!-- Mute Toggle -->
+          <button id="btn-mute" title="Sesi Aç/Kapat" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/20 flex items-center justify-center text-amber-200 transition">
+            <svg id="icon-vol-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
             </svg>
-            <span>Şarkıyı Seç (.mp3)</span>
-            <input id="input-audio-file" type="file" accept="audio/*" class="hidden" />
-          </label>
-
-          <button id="btn-play-pause" class="btn-gold w-12 h-12 rounded-full flex items-center justify-center shrink-0">
-            <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-            <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            <svg id="icon-vol-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
             </svg>
           </button>
 
-          <span id="audio-status" class="text-[11px] text-amber-200/60 w-24 text-right truncate">Hazır</span>
+          <!-- Prev / Play-Pause / Next -->
+          <div class="flex items-center gap-3">
+            <button id="btn-prev" title="Önceki Fotoğraf" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/20 flex items-center justify-center text-amber-200 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+
+            <button id="btn-play-pause" title="Oynat/Duraklat" class="btn-gold w-12 h-12 rounded-full flex items-center justify-center shrink-0">
+              <svg id="icon-play" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="icon-pause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <button id="btn-next" title="Sonraki Fotoğraf" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/15 border border-amber-200/20 flex items-center justify-center text-amber-200 transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+          </div>
+
+          <!-- Status Label -->
+          <span id="audio-status" class="text-[11px] text-amber-200/75 w-16 text-right truncate">Hazır</span>
         </div>
       </div>
     </footer>
   </section>
 
-  <!-- ================= MEDIA SETTINGS DRAWER ================= -->
-  <div id="media-drawer">
-    <div class="glass-card w-full max-w-sm p-6 text-left">
-      <div class="flex items-center justify-between mb-4">
-        <h4 class="font-romantic text-2xl text-amber-200 italic">Anıları & Medyayı Ekle</h4>
-        <button id="btn-close-drawer" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
-      </div>
-      <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
-        Şarkı sözleri akarken arka planda süzülecek kendi fotoğraflarını veya videonu hemen seçip önizleyebilirsin.
-      </p>
-
-      <div class="flex flex-col gap-3">
-        <label class="cursor-pointer w-full py-3 px-4 rounded-xl bg-amber-300/15 hover:bg-amber-300/25 border border-amber-300/30 text-amber-100 text-xs font-medium flex items-center justify-between transition">
-          <span>📸 Süzülecek Fotoğrafları Seç</span>
-          <input id="input-photos-file" type="file" accept="image/*" multiple class="hidden" />
-        </label>
-
-        <label class="cursor-pointer w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-slate-100 text-xs font-medium flex items-center justify-between transition">
-          <span>🎬 Arka Plan Videosu Seç (.mp4)</span>
-          <input id="input-video-file" type="file" accept="video/*" class="hidden" />
-        </label>
-
-        <label class="cursor-pointer w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-slate-100 text-xs font-medium flex items-center justify-between transition">
-          <span>🎵 Şarkı Dosyasını Seç (.mp3)</span>
-          <input id="input-audio-file-drawer" type="file" accept="audio/*" class="hidden" />
-        </label>
-      </div>
-
-      <p id="drawer-feedback" class="text-[11px] text-amber-200/80 mt-4 min-h-[1rem] italic"></p>
-    </div>
-  </div>
-
-  <!-- Audio Element -->
-  <audio id="song" src="Sevmeyi Öğrendiğim Kadın.mp3" preload="metadata"></audio>
+  <!-- Audio Element with primary & URL-encoded fallback source -->
+  <audio id="song" preload="auto">
+    <source src="Sevmeyi Öğrendiğim Kadın.mp3" type="audio/mpeg">
+    <source src="Sevmeyi%20%C3%96%C4%9Frendi%C4%9Fim%20Kad%C4%B1n.mp3" type="audio/mpeg">
+  </audio>
 
   <script>
     // =========================================================================
-    // 1. AMBIENT CANVAS: Falling Snow & Floating Golden Dust
+    // 1. EXACT LIST OF 64 PHOTOS FROM `kucuk/`
+    // =========================================================================
+    const photos = [
+      "kucuk/IMG_5089.JPG", "kucuk/IMG_5102.JPG", "kucuk/IMG_5108.JPG", "kucuk/IMG_5183.JPG",
+      "kucuk/IMG_5189.JPG", "kucuk/IMG_5303.JPG", "kucuk/IMG_5308.JPG", "kucuk/IMG_5335.JPG",
+      "kucuk/IMG_5365.JPG", "kucuk/IMG_5459.JPG", "kucuk/IMG_5517.JPG", "kucuk/IMG_5519.JPG",
+      "kucuk/IMG_5524.JPG", "kucuk/IMG_5527.JPG", "kucuk/IMG_5706.JPG", "kucuk/IMG_5709.JPG",
+      "kucuk/IMG_5828.JPG", "kucuk/IMG_5888.JPG", "kucuk/IMG_5980.JPG", "kucuk/IMG_6003.JPG",
+      "kucuk/IMG_6012.JPG", "kucuk/IMG_6014.JPG", "kucuk/IMG_6024.JPG", "kucuk/IMG_6030.JPG",
+      "kucuk/IMG_6032.JPG", "kucuk/IMG_6041.JPG", "kucuk/IMG_6051.JPG", "kucuk/IMG_6054.JPG",
+      "kucuk/IMG_6091.JPG", "kucuk/IMG_6093.JPG", "kucuk/IMG_6096.JPG", "kucuk/IMG_6104.JPG",
+      "kucuk/IMG_6118.JPG", "kucuk/IMG_6177.JPG", "kucuk/IMG_6187.JPG", "kucuk/IMG_6209.JPG",
+      "kucuk/IMG_6225.JPG", "kucuk/IMG_6228.JPG", "kucuk/IMG_6229.JPG", "kucuk/IMG_6265.JPG",
+      "kucuk/IMG_6267.JPG", "kucuk/IMG_6278.JPG", "kucuk/IMG_6285.JPG", "kucuk/IMG_6286.JPG",
+      "kucuk/IMG_6294.JPG", "kucuk/IMG_6312.JPG", "kucuk/IMG_6315.JPG", "kucuk/IMG_6320.JPG",
+      "kucuk/IMG_6342.JPG", "kucuk/IMG_6420.JPG", "kucuk/IMG_6514.JPG", "kucuk/IMG_6613.JPG",
+      "kucuk/IMG_6953.JPG", "kucuk/IMG_6993.JPG", "kucuk/IMG_7138.JPG", "kucuk/IMG_7140.JPG",
+      "kucuk/IMG_7142.JPG", "kucuk/IMG_7146.JPG", "kucuk/IMG_7151.JPG", "kucuk/IMG_7204.jpg",
+      "kucuk/IMG_7204.JPG", "kucuk/IMG_7230.jpg", "kucuk/IMG_7320.jpg", "kucuk/IMG_7355.JPG"
+    ];
+
+    // =========================================================================
+    // 2. SYNCHRONIZED LYRICS
+    // =========================================================================
+    const lyrics = [
+      { t: 0, text: "Derya... sevilerek sevmeyi" },
+      { t: 5, text: "Ben senin yanında öğrendim" },
+      { t: 10, text: "Bir gülüşün yetti bana" },
+      { t: 15, text: "Kalbimi sana teslim ettim" },
+      { t: 22, text: "Derya, sevmeyi öğrendiğim kadın" },
+      { t: 27, text: "Günün bütün renklerinde yüreğim" },
+      { t: 32, text: "Gülüşünde aşkın ta kendisi var" },
+      { t: 37, text: "Seni çok seviyorum sevgilim" },
+      { t: 44, text: "Mayıs'ın dördünde o gün" },
+      { t: 49, text: "Kahvemizi yudumlarken" },
+      { t: 54, text: "Bir şans ver yüreğime dedin" },
+      { t: 59, text: "Tamam, deneyelim dedin" },
+      { t: 66, text: "Derya, sevmeyi öğrendiğim kadın" },
+      { t: 71, text: "Günün bütün renklerinde yüreğim" },
+      { t: 76, text: "Gülüşünde aşkın ta kendisi var" },
+      { t: 81, text: "Seni çok seviyorum sevgilim" },
+      { t: 88, text: "Yüreğin bir papatya ki" },
+      { t: 93, text: "Gökkuşağı renklerinde" },
+      { t: 98, text: "Huzurun sonsuzluğunu yaşıyorum" },
+      { t: 103, text: "Yanı başında..." },
+      { t: 110, text: "Derya, sevmeyi öğrendiğim kadın" },
+      { t: 115, text: "Günün bütün renklerinde yüreğim" },
+      { t: 120, text: "Gülüşünde aşkın ta kendisi var" },
+      { t: 125, text: "Seni çok seviyorum sevgilim..." }
+    ];
+
+    // =========================================================================
+    // 3. CANVAS: SNOW, WHITE DAISY PETALS & GOLDEN SPARKLES
     // =========================================================================
     const canvas = document.getElementById('ambiance-canvas');
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    let items = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -674,61 +619,80 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function initParticles() {
-      particles = [];
-      const count = Math.min(85, Math.floor(window.innerWidth / 6));
-      for (let i = 0; i < count; i++) {
-        const isGold = Math.random() < 0.35;
-        particles.push({
+    function initAmbiance() {
+      items = [];
+      const total = Math.min(90, Math.floor(window.innerWidth / 5.5));
+      for (let i = 0; i < total; i++) {
+        const roll = Math.random();
+        let type = 'snow';
+        if (roll < 0.28) type = 'petal';
+        else if (roll < 0.56) type = 'gold';
+        items.push({
+          type,
           x: Math.random() * canvas.width,
           y: Math.random() * canvas.height,
-          r: isGold ? Math.random() * 2.2 + 0.8 : Math.random() * 2.4 + 0.8,
-          vy: isGold ? -(Math.random() * 0.25 + 0.1) : Math.random() * 0.65 + 0.25,
-          vx: (Math.random() - 0.5) * 0.35,
-          alpha: Math.random() * 0.55 + 0.2,
-          isGold
+          size: type === 'petal' ? (Math.random() * 5 + 5) : (Math.random() * 2.2 + 0.9),
+          vy: type === 'gold' ? -(Math.random() * 0.25 + 0.12) : (Math.random() * 0.65 + 0.28),
+          vx: (Math.random() - 0.5) * 0.45,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.02,
+          alpha: Math.random() * 0.55 + 0.25
         });
       }
     }
-    initParticles();
+    initAmbiance();
 
     function drawAmbiance() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.isGold
-          ? `rgba(245, 210, 123, ${p.alpha})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.75})`;
-        if (p.isGold) {
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = 'rgba(245, 210, 123, 0.7)';
+      for (const p of items) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+
+        if (p.type === 'petal') {
+          // Soft white daisy petal
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.42, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 252, 244, ${p.alpha * 0.8})`;
+          ctx.shadowBlur = 6;
+          ctx.shadowColor = 'rgba(255, 250, 235, 0.35)';
+          ctx.fill();
+        } else if (p.type === 'gold') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 200, 107, ${p.alpha})`;
+          ctx.shadowBlur = 9;
+          ctx.shadowColor = 'rgba(245, 200, 107, 0.75)';
+          ctx.fill();
         } else {
-          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.7})`;
+          ctx.fill();
         }
-        ctx.fill();
+        ctx.restore();
 
-        p.x += p.vx;
+        p.x += p.vx + Math.sin(p.y * 0.01) * 0.15;
         p.y += p.vy;
+        p.rot += p.vrot;
 
-        if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
-        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
-        if (p.x > canvas.width + 10) p.x = -10;
-        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.y > canvas.height + 16) { p.y = -16; p.x = Math.random() * canvas.width; }
+        if (p.y < -16) { p.y = canvas.height + 16; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width + 16) p.x = -16;
+        if (p.x < -16) p.x = canvas.width + 16;
       }
       requestAnimationFrame(drawAmbiance);
     }
     drawAmbiance();
 
     // =========================================================================
-    // 2. SCREEN NAVIGATION & SPARKLE BURST
+    // 4. SCREENS, LOCKS & SPARKLE BURST
     // =========================================================================
     const screens = {
       welcome: document.getElementById('screen-welcome'),
       lock1: document.getElementById('screen-lock1'),
       lock2: document.getElementById('screen-lock2'),
       lock3: document.getElementById('screen-lock3'),
-      countdown: document.getElementById('screen-countdown'),
       finale: document.getElementById('screen-finale')
     };
     const stepDots = document.getElementById('step-dots');
@@ -743,7 +707,7 @@
         const idx = name === 'lock1' ? 0 : name === 'lock2' ? 1 : 2;
         dots.forEach((d, i) => {
           d.className = i <= idx
-            ? 'dot w-6 h-2 rounded-full bg-amber-300 transition-all duration-300 shadow-[0_0_10px_rgba(245,210,123,0.7)]'
+            ? 'dot w-6 h-2 rounded-full bg-amber-300 transition-all duration-300 shadow-[0_0_10px_rgba(245,200,107,0.75)]'
             : 'dot w-2 h-2 rounded-full bg-amber-300/30 transition-all duration-300';
         });
       } else {
@@ -751,214 +715,168 @@
       }
     }
 
-    function sparkleBurst(targetEl) {
-      const rect = targetEl.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      for (let i = 0; i < 22; i++) {
+    function burst(el) {
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      for (let i = 0; i < 24; i++) {
         const p = document.createElement('div');
-        p.className = 'sparkle-particle';
-        const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.3;
-        const dist = 60 + Math.random() * 90;
+        p.className = 'burst-particle';
+        const size = 4 + Math.random() * 5;
+        const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.25;
+        const dist = 55 + Math.random() * 105;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
         p.style.left = `${cx}px`;
         p.style.top = `${cy}px`;
+        p.style.background = i % 3 === 0 ? '#ffffff' : '#ffd98a';
+        p.style.boxShadow = '0 0 10px #f5c86b';
         p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
         p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 950);
+        setTimeout(() => p.remove(), 1000);
       }
     }
 
-    function shakeCard(el) {
+    function shake(el) {
       el.classList.remove('shake');
       void el.offsetWidth;
       el.classList.add('shake');
     }
 
-    // Subtle chime using Web Audio API on unlock
-    function playChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const aCtx = new AudioCtx();
-        const osc = aCtx.createOscillator();
-        const gain = aCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, aCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(783.99, aCtx.currentTime + 0.18);
-        gain.gain.setValueAtTime(0.08, aCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, aCtx.currentTime + 0.65);
-        osc.connect(gain);
-        gain.connect(aCtx.destination);
-        osc.start();
-        osc.stop(aCtx.currentTime + 0.65);
-      } catch (e) {}
-    }
-
-    // Welcome -> Lock 1
+    // Stage 1 -> Stage 2
     document.getElementById('btn-start').addEventListener('click', () => {
-      playChime();
       showScreen('lock1');
-      setTimeout(() => document.getElementById('input-date').focus(), 450);
+      setTimeout(() => document.getElementById('input-date').focus(), 420);
     });
 
-    // Lock 1: Date (04.05.2023)
+    // Stage 2: Date Lock (04.05.2023)
     const inputDate = document.getElementById('input-date');
     inputDate.addEventListener('input', (e) => {
-      let digits = e.target.value.replace(/\D/g, '').slice(0, 8);
-      if (digits.length > 4) digits = `${digits.slice(0,2)}.${digits.slice(2,4)}.${digits.slice(4)}`;
-      else if (digits.length > 2) digits = `${digits.slice(0,2)}.${digits.slice(2)}`;
-      e.target.value = digits;
+      let val = e.target.value;
+      if (val.includes('-')) return;
+      let d = val.replace(/\D/g, '').slice(0, 8);
+      if (d.length > 4) d = `${d.slice(0,2)}.${d.slice(2,4)}.${d.slice(4)}`;
+      else if (d.length > 2) d = `${d.slice(0,2)}.${d.slice(2)}`;
+      e.target.value = d;
     });
 
     function checkDate() {
-      const normalized = inputDate.value.replace(/[^0-9]/g, '');
+      const raw = inputDate.value.trim();
+      const digits = raw.replace(/\D/g, '');
       const hint = document.getElementById('hint-lock1');
-      if (normalized === '04052023') {
-        hint.textContent = '✨ O güzel gün...';
-        sparkleBurst(document.getElementById('btn-check-date'));
-        playChime();
+      if (digits === '04052023' || raw === '2023-05-04') {
+        hint.textContent = '✨ O unutulmaz gün...';
+        burst(document.getElementById('btn-check-date'));
         setTimeout(() => {
           showScreen('lock2');
-          setTimeout(() => document.getElementById('input-time').focus(), 450);
+          setTimeout(() => document.getElementById('input-time').focus(), 420);
         }, 650);
       } else {
-        hint.textContent = 'Mayıs ayının o güzel gününü hatırla...';
-        shakeCard(document.getElementById('card-lock1'));
+        hint.textContent = 'İpucu: Mayıs ayının o ilk güzel gününü (04.05.2023) hatırla.';
+        shake(document.getElementById('card-lock1'));
       }
     }
     document.getElementById('btn-check-date').addEventListener('click', checkDate);
     inputDate.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkDate(); });
 
-    // Lock 2: Time (12:57)
+    // Stage 3: Time Lock (12:57)
     const inputTime = document.getElementById('input-time');
     inputTime.addEventListener('input', (e) => {
-      let digits = e.target.value.replace(/\D/g, '').slice(0, 4);
-      if (digits.length > 2) digits = `${digits.slice(0,2)}:${digits.slice(2)}`;
-      e.target.value = digits;
+      let d = e.target.value.replace(/\D/g, '').slice(0, 4);
+      if (d.length > 2) d = `${d.slice(0,2)}:${d.slice(2)}`;
+      e.target.value = d;
     });
 
     function checkTime() {
-      const normalized = inputTime.value.replace(/[^0-9]/g, '');
+      const digits = inputTime.value.replace(/\D/g, '');
       const hint = document.getElementById('hint-lock2');
-      if (normalized === '1257') {
+      if (digits === '1257') {
         hint.textContent = '✨ Zamanın durduğu o an...';
-        sparkleBurst(document.getElementById('btn-check-time'));
-        playChime();
+        burst(document.getElementById('btn-check-time'));
         setTimeout(() => showScreen('lock3'), 650);
       } else {
-        hint.textContent = 'Öğle saatlerinde, 1\'e 3 dakika kala...';
-        shakeCard(document.getElementById('card-lock2'));
+        hint.textContent = 'İpucu: Öğle vakti, 13:00\'e 3 dakika kala...';
+        shake(document.getElementById('card-lock2'));
       }
     }
     document.getElementById('btn-check-time').addEventListener('click', checkTime);
     inputTime.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkTime(); });
 
-    // Lock 3: Flower (Papatya)
+    // Stage 4: Song Clue (Papatya)
     document.querySelectorAll('.flower-pill').forEach(btn => {
       btn.addEventListener('click', () => {
-        const chosen = btn.dataset.flower;
         const hint = document.getElementById('hint-lock3');
-        if (chosen === 'Papatya') {
+        if (btn.dataset.flower === 'Papatya') {
           btn.classList.add('selected');
-          hint.textContent = '✨ Yüreğin bir papatya gibi...';
-          sparkleBurst(btn);
-          playChime();
-          setTimeout(startCountdown, 700);
+          hint.textContent = '✨ Yüreğin bir papatya ki...';
+          burst(btn);
+          setTimeout(startFinale, 700);
         } else {
-          hint.textContent = 'Şarkıdaki o saf, gökkuşağı renkli çiçeği düşün...';
-          shakeCard(document.getElementById('card-lock3'));
+          hint.textContent = 'İpucu: Şarkıdaki o saf, gökkuşağı renkli çiçeği seç.';
+          shake(document.getElementById('card-lock3'));
         }
       });
     });
 
-    // Countdown -> Finale
-    function startCountdown() {
-      showScreen('countdown');
-      const numEl = document.getElementById('countdown-num');
-      let count = 3;
-      numEl.textContent = count;
-      const timer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          numEl.classList.remove('count-pop');
-          void numEl.offsetWidth;
-          numEl.textContent = count;
-          numEl.classList.add('count-pop');
-        } else {
-          clearInterval(timer);
-          enterFinale();
-        }
-      }, 950);
-    }
-
     // =========================================================================
-    // 3. GRAND FINALE: SYNCED LYRICS & FLOATING MEMORIES
+    // 5. GRAND FINALE: 64-PHOTO CROSSFADE + AUDIO + SYNCED LYRICS
     // =========================================================================
-    const lyricsData = [
-      { text: "Derya sevilerek sevmeyi", time: 0 },
-      { text: "Ben senin yanında öğrendim", time: 5 },
-      { text: "Bir gülüşün yetti bana", time: 10 },
-      { text: "Kalbimi sana teslim ettim", time: 15 },
-      { text: "Derya sevmeyi öğrendiğim kadın", time: 21 },
-      { text: "Gök bütün renklerinde yüreğim", time: 26 },
-      { text: "Gülüşünde aşkın ta kendisi var", time: 31 },
-      { text: "Seni çok seviyorum sevgilim", time: 36 },
-      { text: "Mayıs'ın dördünde o gün", time: 43 },
-      { text: "Kahvemizi yudumlarken", time: 48 },
-      { text: "Bir şans ver yüreğime dedim", time: 53 },
-      { text: "Tamam deneyelim dedin", time: 58 },
-      { text: "Derya sevilerek sevmeyi", time: 64 },
-      { text: "Derya sevmeyi öğrendiğim kadın", time: 70 },
-      { text: "Gök bütün renklerinde yüreğim", time: 75 },
-      { text: "Gülüşünde aşkın ta kendisi var", time: 80 },
-      { text: "Seni çok seviyorum sevgilim", time: 85 },
-      { text: "Yüreğin bir papatya ki", time: 92 },
-      { text: "Gökkuşağı renklerinde", time: 97 },
-      { text: "Huzurun sonsuzluğunu", time: 102 },
-      { text: "Yaşıyorum yanı başında", time: 107 },
-      { text: "Derya sevmeyi öğrendiğim kadın", time: 114 },
-      { text: "Gök bütün renklerinde yüreğim", time: 119 },
-      { text: "Gülüşünde aşkın ta kendisi var", time: 124 },
-      { text: "Seni çok seviyorum sevgilim", time: 129 }
-    ];
-
-    const lyricsContainer = document.getElementById('lyrics-container');
-    const lyricsWrapper = document.getElementById('lyrics-wrapper');
-    const closingNote = document.getElementById('closing-note');
     const song = document.getElementById('song');
-    const bgVideo = document.getElementById('bg-video');
+    const bgA = document.getElementById('bg-img-a');
+    const bgB = document.getElementById('bg-img-b');
+    const fgA = document.getElementById('fg-img-a');
+    const fgB = document.getElementById('fg-img-b');
+    const photoCounter = document.getElementById('photo-counter');
+    const lyricCurrentEl = document.getElementById('lyric-current');
+    const lyricNextEl = document.getElementById('lyric-next');
     const seekBar = document.getElementById('seek-bar');
-    const timeCurrent = document.getElementById('time-current');
-    const timeTotal = document.getElementById('time-total');
-    const btnPlayPause = document.getElementById('btn-play-pause');
+    const timeCurrentEl = document.getElementById('time-current');
+    const timeTotalEl = document.getElementById('time-total');
+    const audioStatus = document.getElementById('audio-status');
     const iconPlay = document.getElementById('icon-play');
     const iconPause = document.getElementById('icon-pause');
-    const audioStatus = document.getElementById('audio-status');
-    const memoriesStage = document.getElementById('memories-stage');
+    const iconVolOn = document.getElementById('icon-vol-on');
+    const iconVolOff = document.getElementById('icon-vol-off');
 
-    let activeIndex = -1;
-    let simTimer = null;
+    let photoIdx = 0;
+    let useLayerA = true;
+    let slideTimer = null;
+    let lyricTimer = null;
     let simTime = 0;
-    const SIM_DURATION = 140; // Fallback smooth auto-scroll if local mp3 isn't loaded yet
-    let usingAudio = false;
+    const FALLBACK_DURATION = 135;
+    let lastLyricIdx = -1;
 
-    // Render lyric lines
-    lyricsData.forEach((line, i) => {
-      const p = document.createElement('p');
-      p.className = 'lyric-line';
-      p.textContent = line.text;
-      p.addEventListener('click', () => {
-        if (usingAudio && song.duration) {
-          song.currentTime = (i / lyricsData.length) * song.duration;
-        } else {
-          simTime = line.time;
-          updateLyricsUI(simTime, SIM_DURATION);
-        }
-      });
-      lyricsContainer.appendChild(p);
-    });
-    const lyricEls = lyricsContainer.querySelectorAll('.lyric-line');
+    function preloadPhoto(idx) {
+      const next = new Image();
+      next.src = photos[(idx + 1) % photos.length];
+    }
+
+    function showPhoto(idx) {
+      photoIdx = (idx + photos.length) % photos.length;
+      const src = photos[photoIdx];
+      photoCounter.textContent = `${photoIdx + 1} / ${photos.length}`;
+
+      const bgIn = useLayerA ? bgA : bgB;
+      const bgOut = useLayerA ? bgB : bgA;
+      const fgIn = useLayerA ? fgA : fgB;
+      const fgOut = useLayerA ? fgB : fgA;
+
+      bgIn.src = src;
+      fgIn.src = src;
+
+      // Restart Ken Burns animation cleanly
+      bgIn.classList.remove('active');
+      void bgIn.offsetWidth;
+      bgIn.classList.add('active');
+      bgOut.classList.remove('active');
+
+      fgIn.classList.add('active');
+      fgOut.classList.remove('active');
+
+      useLayerA = !useLayerA;
+      preloadPhoto(photoIdx);
+    }
 
     function formatTime(sec) {
       if (!isFinite(sec)) return '0:00';
@@ -967,223 +885,116 @@
       return `${m}:${s}`;
     }
 
-    function updateLyricsUI(current, duration) {
-      const total = duration && isFinite(duration) ? duration : SIM_DURATION;
-      timeCurrent.textContent = formatTime(current);
-      timeTotal.textContent = formatTime(total);
-      seekBar.value = Math.min(100, (current / total) * 100 || 0);
+    function updateLyricByTime(t, duration) {
+      const total = isFinite(duration) && duration > 0 ? duration : FALLBACK_DURATION;
+      timeCurrentEl.textContent = formatTime(t);
+      timeTotalEl.textContent = formatTime(total);
+      seekBar.value = Math.min(100, (t / total) * 100 || 0);
 
-      // Proportional sync so any mp3 length fits seamlessly
-      const progress = Math.min(1, current / (total * 0.94));
-      const newIdx = Math.min(lyricsData.length - 1, Math.floor(progress * lyricsData.length));
-
-      if (newIdx !== activeIndex) {
-        activeIndex = newIdx;
-        lyricEls.forEach((el, i) => {
-          el.classList.toggle('active', i === activeIndex);
-          el.classList.toggle('past', i < activeIndex);
-        });
-        const activeEl = lyricEls[activeIndex];
-        if (activeEl) {
-          activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
+      let found = 0;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (t >= lyrics[i].t) found = i;
       }
-
-      if (current >= total * 0.88) {
-        closingNote.classList.add('revealed');
-      } else {
-        closingNote.classList.remove('revealed');
+      if (found !== lastLyricIdx) {
+        lastLyricIdx = found;
+        lyricCurrentEl.style.opacity = '0';
+        lyricCurrentEl.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          lyricCurrentEl.textContent = lyrics[found].text;
+          lyricNextEl.textContent = lyrics[found + 1] ? lyrics[found + 1].text : '✦ Mutlu Yıllar Sevgilim ✦';
+          lyricCurrentEl.style.opacity = '1';
+          lyricCurrentEl.style.transform = 'translateY(0)';
+        }, 180);
       }
     }
 
-    // Default dreamy floating memory cards
-    const defaultMemories = [
-      { caption: '04.05.2023 • 12:57', bg: 'linear-gradient(135deg, #2d3e6f 0%, #6b4e71 100%)', icon: '☕' },
-      { caption: 'Birlikte ilk kahvemiz', bg: 'linear-gradient(135deg, #1f3b5c 0%, #3d6b89 100%)', icon: '✨' },
-      { caption: 'Gülüşünün rengi', bg: 'linear-gradient(135deg, #4b3869 0%, #a66c7c 100%)', icon: '🌼' },
-      { caption: 'En güzel anılarımız', bg: 'linear-gradient(135deg, #1b2a4a 0%, #5c5470 100%)', icon: '💛' },
-      { caption: 'Sevmeyi öğrendiğim kadın', bg: 'linear-gradient(135deg, #2c3e50 0%, #7d5a50 100%)', icon: '🌙' }
-    ];
-
-    function buildFloatingMemories(photoUrls = []) {
-      memoriesStage.innerHTML = '';
-      const items = photoUrls.length ? photoUrls.map((url, idx) => ({ url, caption: `Anı #${idx + 1}` })) : defaultMemories;
-      const slots = [
-        { left: '4%', w: 145, h: 175, dur: 22, delay: -2, rotStart: -8, rotMid: 4, rotEnd: -5, sway: 24, op: 0.58 },
-        { left: '62%', w: 155, h: 190, dur: 25, delay: -9, rotStart: 7, rotMid: -5, rotEnd: 6, sway: -28, op: 0.55 },
-        { left: '28%', w: 130, h: 160, dur: 28, delay: -16, rotStart: -5, rotMid: 6, rotEnd: -4, sway: 20, op: 0.42 },
-        { left: '72%', w: 135, h: 165, dur: 23, delay: -5, rotStart: -6, rotMid: 3, rotEnd: -7, sway: -22, op: 0.5 },
-        { left: '12%', w: 150, h: 185, dur: 27, delay: -13, rotStart: 5, rotMid: -4, rotEnd: 5, sway: 26, op: 0.48 }
-      ];
-
-      slots.forEach((slot, i) => {
-        const item = items[i % items.length];
-        const card = document.createElement('div');
-        card.className = 'memory-frame';
-        card.style.left = slot.left;
-        card.style.width = `${slot.w}px`;
-        card.style.height = `${slot.h}px`;
-        card.style.setProperty('--dur', `${slot.dur}s`);
-        card.style.setProperty('--delay', `${slot.delay}s`);
-        card.style.setProperty('--rot-start', `${slot.rotStart}deg`);
-        card.style.setProperty('--rot-mid', `${slot.rotMid}deg`);
-        card.style.setProperty('--rot-end', `${slot.rotEnd}deg`);
-        card.style.setProperty('--sway', `${slot.sway}px`);
-        card.style.setProperty('--max-opacity', slot.op);
-
-        if (item.url) {
-          card.innerHTML = `<img src="${item.url}" alt="Anı" /><div class="memory-caption">${item.caption}</div>`;
-        } else {
-          card.innerHTML = `
-            <div class="memory-placeholder" style="background:${item.bg}">
-              <span class="text-3xl mb-1">${item.icon}</span>
-              <span class="font-romantic italic text-sm opacity-90">${item.caption}</span>
-            </div>
-            <div class="memory-caption">Derya & Zeki</div>
-          `;
-        }
-        memoriesStage.appendChild(card);
-      });
-    }
-    buildFloatingMemories();
-
-    function setPlayingUI(isPlaying) {
-      iconPlay.classList.toggle('hidden', isPlaying);
-      iconPause.classList.toggle('hidden', !isPlaying);
+    function setPlayUI(playing) {
+      iconPlay.classList.toggle('hidden', playing);
+      iconPause.classList.toggle('hidden', !playing);
     }
 
-    function startSimPlayback() {
-      stopSimPlayback();
-      setPlayingUI(true);
-      audioStatus.textContent = 'Akışta';
-      simTimer = setInterval(() => {
+    function startSlideshow() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => showPhoto(photoIdx + 1), 4200);
+    }
+
+    function startFallbackTimer() {
+      if (lyricTimer) clearInterval(lyricTimer);
+      lyricTimer = setInterval(() => {
+        if (!song.paused && song.readyState >= 2) return;
         simTime += 0.25;
-        if (simTime >= SIM_DURATION) {
-          simTime = SIM_DURATION;
-          stopSimPlayback();
-          closingNote.classList.add('revealed');
-        }
-        updateLyricsUI(simTime, SIM_DURATION);
+        if (simTime > FALLBACK_DURATION) simTime = 0;
+        updateLyricByTime(simTime, FALLBACK_DURATION);
       }, 250);
     }
 
-    function stopSimPlayback() {
-      if (simTimer) {
-        clearInterval(simTimer);
-        simTimer = null;
-      }
-      setPlayingUI(false);
-    }
-
-    function enterFinale() {
+    function startFinale() {
       showScreen('finale');
-      updateLyricsUI(0, song.duration || SIM_DURATION);
+      showPhoto(0);
+      startSlideshow();
 
-      // Attempt playing the song automatically
       song.play().then(() => {
-        usingAudio = true;
+        setPlayUI(true);
         audioStatus.textContent = 'Çalıyor';
-        setPlayingUI(true);
-        if (bgVideo.src) bgVideo.play().catch(() => {});
       }).catch(() => {
-        // If mp3 isn't placed next to HTML yet or autoplay blocked, start smooth visual lyrics flow
-        usingAudio = false;
-        audioStatus.textContent = 'Önizleme';
-        startSimPlayback();
+        setPlayUI(false);
+        audioStatus.textContent = 'Oynat';
+        startFallbackTimer();
       });
     }
 
     song.addEventListener('timeupdate', () => {
-      if (usingAudio) {
-        updateLyricsUI(song.currentTime, song.duration);
+      if (!song.paused) {
+        updateLyricByTime(song.currentTime, song.duration);
       }
-    });
-    song.addEventListener('ended', () => {
-      setPlayingUI(false);
-      audioStatus.textContent = 'Bitti';
-      closingNote.classList.add('revealed');
     });
 
-    btnPlayPause.addEventListener('click', () => {
-      if (usingAudio || song.readyState >= 2) {
-        usingAudio = true;
-        if (song.paused) {
-          stopSimPlayback();
-          song.play().then(() => {
-            setPlayingUI(true);
-            audioStatus.textContent = 'Çalıyor';
-            if (bgVideo.src) bgVideo.play().catch(() => {});
-          }).catch(() => startSimPlayback());
-        } else {
-          song.pause();
-          setPlayingUI(false);
-          audioStatus.textContent = 'Duraklatıldı';
-          if (bgVideo.src) bgVideo.pause();
-        }
+    song.addEventListener('ended', () => {
+      setPlayUI(false);
+      audioStatus.textContent = 'Bitti';
+    });
+
+    document.getElementById('btn-play-pause').addEventListener('click', () => {
+      if (song.paused) {
+        song.play().then(() => {
+          if (lyricTimer) clearInterval(lyricTimer);
+          setPlayUI(true);
+          audioStatus.textContent = 'Çalıyor';
+        }).catch(() => {
+          audioStatus.textContent = 'Ses Yok';
+          startFallbackTimer();
+        });
       } else {
-        if (simTimer) {
-          stopSimPlayback();
-          audioStatus.textContent = 'Duraklatıldı';
-        } else {
-          startSimPlayback();
-        }
+        song.pause();
+        setPlayUI(false);
+        audioStatus.textContent = 'Durdu';
       }
+    });
+
+    document.getElementById('btn-mute').addEventListener('click', () => {
+      song.muted = !song.muted;
+      iconVolOn.classList.toggle('hidden', song.muted);
+      iconVolOff.classList.toggle('hidden', !song.muted);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      showPhoto(photoIdx - 1);
+      startSlideshow();
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      showPhoto(photoIdx + 1);
+      startSlideshow();
     });
 
     seekBar.addEventListener('input', () => {
       const pct = parseFloat(seekBar.value) / 100;
-      if (usingAudio && song.duration) {
+      if (isFinite(song.duration) && song.duration > 0) {
         song.currentTime = pct * song.duration;
       } else {
-        simTime = pct * SIM_DURATION;
-        updateLyricsUI(simTime, SIM_DURATION);
+        simTime = pct * FALLBACK_DURATION;
+        updateLyricByTime(simTime, FALLBACK_DURATION);
       }
-    });
-
-    // =========================================================================
-    // 4. LOCAL MEDIA PICKER (Audio, Photos, Video)
-    // =========================================================================
-    const mediaDrawer = document.getElementById('media-drawer');
-    const drawerFeedback = document.getElementById('drawer-feedback');
-
-    document.getElementById('btn-open-drawer').addEventListener('click', () => mediaDrawer.classList.add('open'));
-    document.getElementById('btn-close-drawer').addEventListener('click', () => mediaDrawer.classList.remove('open'));
-    mediaDrawer.addEventListener('click', (e) => {
-      if (e.target === mediaDrawer) mediaDrawer.classList.remove('open');
-    });
-
-    function handleAudioSelect(file) {
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      song.src = url;
-      song.load();
-      usingAudio = true;
-      stopSimPlayback();
-      song.play().then(() => {
-        setPlayingUI(true);
-        audioStatus.textContent = 'Çalıyor';
-      }).catch(() => {});
-      drawerFeedback.textContent = `✓ Şarkı eklendi: ${file.name}`;
-    }
-
-    document.getElementById('input-audio-file').addEventListener('change', (e) => handleAudioSelect(e.target.files[0]));
-    document.getElementById('input-audio-file-drawer').addEventListener('change', (e) => handleAudioSelect(e.target.files[0]));
-
-    document.getElementById('input-photos-file').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      const urls = files.map(f => URL.createObjectURL(f));
-      buildFloatingMemories(urls);
-      drawerFeedback.textContent = `✓ ${files.length} fotoğraf süzülen anılara eklendi!`;
-    });
-
-    document.getElementById('input-video-file').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      bgVideo.src = URL.createObjectURL(file);
-      bgVideo.classList.add('visible');
-      bgVideo.play().catch(() => {});
-      drawerFeedback.textContent = `✓ Arka plan videosu eklendi: ${file.name}`;
     });
   </script>
 </body>
