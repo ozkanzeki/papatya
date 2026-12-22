@@ -360,11 +360,11 @@
       </div>
 
       <h1 class="font-romantic text-5xl sm:text-6xl font-semibold text-amber-200 italic mb-4 drop-shadow-lg">
-        Derya'ya...
+        Derya’ya...
       </h1>
 
       <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed font-light mb-8">
-        2027'ye girerken, birlikte biriktirdiğimiz anılardan ve sadece senin için hazırladığım bir şarkıdan oluşan küçük bir yolculuk.
+        2027’ye girerken senin için hazırladığım küçük bir yılbaşı yolculuğu
       </p>
 
       <button id="btn-start" class="btn-gold w-full py-4 rounded-2xl text-sm uppercase tracking-widest">
@@ -416,7 +416,7 @@
 
       <p class="text-[11px] uppercase tracking-widest text-amber-300/75 mb-2">2. Kilit</p>
       <h2 class="font-romantic text-3xl sm:text-4xl text-amber-100 leading-snug mb-6">
-        Kahvemizi yudumlarken 'Tamam, deneyelim' dediğin o tam an...
+        Kahvemizi yudumlarken Tamam, deneyelim dediğin o an...
       </h2>
 
       <input
@@ -549,8 +549,8 @@
   <!-- Audio Element with primary & URL-encoded fallback source -->
   <audio id="song" preload="auto">
     <source src="Sevmeyi Öğrendiğim Kadın.mp3" type="audio/mpeg">
-    <source src="Sevmeyi%20%C3%96%C4%9Frendi%C4%9Fim%20Kad%C4%B1n.mp3" type="audio/mpeg">
-  </audio>
+  <!-- Audio Element pointing directly to sarki.mp3 -->
+  <audio id="bgMusic" src="sarki.mp3" preload="auto" playsinline></audio>
 
   <script>
     // =========================================================================
@@ -579,30 +579,24 @@
     // 2. SYNCHRONIZED LYRICS
     // =========================================================================
     const lyrics = [
-      { t: 0, text: "Derya... sevilerek sevmeyi" },
-      { t: 5, text: "Ben senin yanında öğrendim" },
-      { t: 10, text: "Bir gülüşün yetti bana" },
-      { t: 15, text: "Kalbimi sana teslim ettim" },
-      { t: 22, text: "Derya, sevmeyi öğrendiğim kadın" },
-      { t: 27, text: "Günün bütün renklerinde yüreğim" },
-      { t: 32, text: "Gülüşünde aşkın ta kendisi var" },
-      { t: 37, text: "Seni çok seviyorum sevgilim" },
-      { t: 44, text: "Mayıs'ın dördünde o gün" },
-      { t: 49, text: "Kahvemizi yudumlarken" },
-      { t: 54, text: "Bir şans ver yüreğime dedin" },
-      { t: 59, text: "Tamam, deneyelim dedin" },
-      { t: 66, text: "Derya, sevmeyi öğrendiğim kadın" },
-      { t: 71, text: "Günün bütün renklerinde yüreğim" },
-      { t: 76, text: "Gülüşünde aşkın ta kendisi var" },
-      { t: 81, text: "Seni çok seviyorum sevgilim" },
-      { t: 88, text: "Yüreğin bir papatya ki" },
-      { t: 93, text: "Gökkuşağı renklerinde" },
+      { t: 0, text: "Derya, sevilerek sevmeyi" },
+      { t: 7, text: "Ben senin yanında öğrendim" },
+      { t: 14, text: "Bir gülüşün yetti bana" },
+      { t: 21, text: "Kalbimi sana teslim ettim" },
+      { t: 28, text: "Derya, sevmeyi öğrendiğim kadın" },
+      { t: 35, text: "Gökkuşağının bütün renklerinde yüreğin" },
+      { t: 42, text: "Gülüşünde aşkın ta kendisi var" },
+      { t: 49, text: "Seni çok seviyorum sevgilim" },
+      { t: 56, text: "Mayısın dördünde o gün" },
+      { t: 63, text: "Kahvemizi yudumlarken" },
+      { t: 70, text: "Bir şans ver yüreğime dedim" },
+      { t: 77, text: "Tamam, deneyelim dedin" },
+      { t: 84, text: "Yüreğin bir papatya ki" },
+      { t: 91, text: "Gökkuşağı renklerinde" },
       { t: 98, text: "Huzurun sonsuzluğunu yaşıyorum" },
-      { t: 103, text: "Yanı başında..." },
-      { t: 110, text: "Derya, sevmeyi öğrendiğim kadın" },
-      { t: 115, text: "Günün bütün renklerinde yüreğim" },
-      { t: 120, text: "Gülüşünde aşkın ta kendisi var" },
-      { t: 125, text: "Seni çok seviyorum sevgilim..." }
+      { t: 105, text: "Yanı başında..." },
+      { t: 112, text: "Derya, sevmeyi öğrendiğim kadın" },
+      { t: 119, text: "Seni çok seviyorum sevgilim..." }
     ];
 
     // =========================================================================
@@ -796,22 +790,31 @@
         burst(document.getElementById('btn-check-time'));
         setTimeout(() => showScreen('lock3'), 650);
       } else {
-        hint.textContent = 'İpucu: Öğle vakti, 13:00\'e 3 dakika kala...';
+        hint.textContent = 'İpucu: Öğle saatlerinde, 1\'e 3 dakika kala (12:57)...';
         shake(document.getElementById('card-lock2'));
       }
     }
     document.getElementById('btn-check-time').addEventListener('click', checkTime);
     inputTime.addEventListener('keydown', (e) => { if (e.key === 'Enter') checkTime(); });
 
-    // Stage 4: Song Clue (Papatya)
+    // Stage 4: Song Clue (Papatya) — starts bgMusic directly inside user gesture
     document.querySelectorAll('.flower-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         const hint = document.getElementById('hint-lock3');
-        if (btn.dataset.flower === 'Papatya') {
+        const answer = (btn.dataset.flower || '').trim().toLowerCase();
+        if (answer === 'papatya') {
           btn.classList.add('selected');
           hint.textContent = '✨ Yüreğin bir papatya ki...';
           burst(btn);
-          setTimeout(startFinale, 700);
+          // Start audio immediately on user tap to bypass mobile autoplay restrictions
+          bgMusic.play().then(() => {
+            setPlayUI(true);
+            audioStatus.textContent = 'Çalıyor';
+          }).catch(() => {
+            setPlayUI(false);
+            audioStatus.textContent = 'Oynat';
+          });
+          setTimeout(startFinale, 650);
         } else {
           hint.textContent = 'İpucu: Şarkıdaki o saf, gökkuşağı renkli çiçeği seç.';
           shake(document.getElementById('card-lock3'));
@@ -822,7 +825,7 @@
     // =========================================================================
     // 5. GRAND FINALE: 64-PHOTO CROSSFADE + AUDIO + SYNCED LYRICS
     // =========================================================================
-    const song = document.getElementById('song');
+    const bgMusic = document.getElementById('bgMusic');
     const bgA = document.getElementById('bg-img-a');
     const bgB = document.getElementById('bg-img-b');
     const fgA = document.getElementById('fg-img-a');
@@ -844,7 +847,7 @@
     let slideTimer = null;
     let lyricTimer = null;
     let simTime = 0;
-    const FALLBACK_DURATION = 135;
+    const FALLBACK_DURATION = 130;
     let lastLyricIdx = -1;
 
     function preloadPhoto(idx) {
@@ -921,7 +924,7 @@
     function startFallbackTimer() {
       if (lyricTimer) clearInterval(lyricTimer);
       lyricTimer = setInterval(() => {
-        if (!song.paused && song.readyState >= 2) return;
+        if (!bgMusic.paused && bgMusic.readyState >= 2) return;
         simTime += 0.25;
         if (simTime > FALLBACK_DURATION) simTime = 0;
         updateLyricByTime(simTime, FALLBACK_DURATION);
@@ -933,30 +936,35 @@
       showPhoto(0);
       startSlideshow();
 
-      song.play().then(() => {
+      if (!bgMusic.paused) {
         setPlayUI(true);
         audioStatus.textContent = 'Çalıyor';
-      }).catch(() => {
-        setPlayUI(false);
-        audioStatus.textContent = 'Oynat';
-        startFallbackTimer();
-      });
+      } else {
+        bgMusic.play().then(() => {
+          setPlayUI(true);
+          audioStatus.textContent = 'Çalıyor';
+        }).catch(() => {
+          setPlayUI(false);
+          audioStatus.textContent = 'Oynat';
+          startFallbackTimer();
+        });
+      }
     }
 
-    song.addEventListener('timeupdate', () => {
-      if (!song.paused) {
-        updateLyricByTime(song.currentTime, song.duration);
+    bgMusic.addEventListener('timeupdate', () => {
+      if (!bgMusic.paused) {
+        updateLyricByTime(bgMusic.currentTime, bgMusic.duration);
       }
     });
 
-    song.addEventListener('ended', () => {
+    bgMusic.addEventListener('ended', () => {
       setPlayUI(false);
       audioStatus.textContent = 'Bitti';
     });
 
     document.getElementById('btn-play-pause').addEventListener('click', () => {
-      if (song.paused) {
-        song.play().then(() => {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
           if (lyricTimer) clearInterval(lyricTimer);
           setPlayUI(true);
           audioStatus.textContent = 'Çalıyor';
@@ -965,16 +973,16 @@
           startFallbackTimer();
         });
       } else {
-        song.pause();
+        bgMusic.pause();
         setPlayUI(false);
         audioStatus.textContent = 'Durdu';
       }
     });
 
     document.getElementById('btn-mute').addEventListener('click', () => {
-      song.muted = !song.muted;
-      iconVolOn.classList.toggle('hidden', song.muted);
-      iconVolOff.classList.toggle('hidden', !song.muted);
+      bgMusic.muted = !bgMusic.muted;
+      iconVolOn.classList.toggle('hidden', bgMusic.muted);
+      iconVolOff.classList.toggle('hidden', !bgMusic.muted);
     });
 
     document.getElementById('btn-prev').addEventListener('click', () => {
@@ -989,8 +997,8 @@
 
     seekBar.addEventListener('input', () => {
       const pct = parseFloat(seekBar.value) / 100;
-      if (isFinite(song.duration) && song.duration > 0) {
-        song.currentTime = pct * song.duration;
+      if (isFinite(bgMusic.duration) && bgMusic.duration > 0) {
+        bgMusic.currentTime = pct * bgMusic.duration;
       } else {
         simTime = pct * FALLBACK_DURATION;
         updateLyricByTime(simTime, FALLBACK_DURATION);
