@@ -253,7 +253,47 @@
         0 26px 65px rgba(0, 0, 0, 0.58),
         0 0 38px rgba(245, 200, 107, 0.22);
       animation: floatPolaroid 6.5s ease-in-out infinite;
-      transition: transform 0.6s ease;
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+      touch-action: pan-y;
+    }
+    .polaroid-card.playing-glow {
+      animation: floatPolaroid 6.5s ease-in-out infinite, pulseGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow:
+          0 26px 65px rgba(0, 0, 0, 0.58),
+          0 0 32px rgba(245, 200, 107, 0.24);
+      }
+      50% {
+        box-shadow:
+          0 26px 65px rgba(0, 0, 0, 0.58),
+          0 0 58px rgba(245, 200, 107, 0.48),
+          0 0 18px rgba(255, 217, 138, 0.35);
+      }
+    }
+    .slide-progress-track {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 8px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(58, 47, 29, 0.14);
+      overflow: hidden;
+    }
+    .slide-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #d69e36, #ffd98a);
+      border-radius: 999px;
+    }
+    .slide-progress-fill.running {
+      animation: fillSlide 4.2s linear forwards;
+    }
+    @keyframes fillSlide {
+      from { width: 0%; }
+      to { width: 100%; }
     }
     @keyframes floatPolaroid {
       0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
@@ -486,7 +526,7 @@
 
     <!-- Floating Polaroid Memory Frame -->
     <div class="polaroid-wrap">
-      <div class="polaroid-card">
+      <div id="polaroid-card" class="polaroid-card">
         <div class="polaroid-img-box">
           <img id="fg-img-a" class="polaroid-img active" alt="Anımız" />
           <img id="fg-img-b" class="polaroid-img" alt="Anımız" />
@@ -494,6 +534,24 @@
         <p class="font-romantic italic text-center text-[#3a2f1d] text-base mt-1.5 tracking-wide">
           Derya &amp; Zeki • 04.05.2023
         </p>
+        <div class="slide-progress-track">
+          <div id="slide-progress-fill" class="slide-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finale Ending Toast / Replay Overlay -->
+    <div id="ending-card" class="fixed inset-0 z-30 flex items-center justify-center p-6 bg-slate-950/65 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-700">
+      <div class="glass-card max-w-sm w-full p-7 text-center">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-amber-300/85 mb-2">✦ 2027 ✦</p>
+        <h3 class="font-romantic text-4xl italic text-amber-100 mb-3">Mutlu Yıllar Sevgilim</h3>
+        <!-- BURAYA KENDİ ÖZEL KAPANIŞ MESAJINIZI YAZABİLİRSİNİZ -->
+        <p class="text-sm text-slate-200/90 leading-relaxed mb-6">
+          [Buraya kendi özel yılbaşı mesajınızı yazabilirsiniz...]
+        </p>
+        <button id="btn-replay" class="btn-gold w-full py-3.5 rounded-2xl text-sm uppercase tracking-widest">
+          Tekrar İzle &amp; Dinle
+        </button>
       </div>
     </div>
 
@@ -845,6 +903,9 @@
     const iconPause = document.getElementById('icon-pause');
     const iconVolOn = document.getElementById('icon-vol-on');
     const iconVolOff = document.getElementById('icon-vol-off');
+    const polaroidCard = document.getElementById('polaroid-card');
+    const slideProgressFill = document.getElementById('slide-progress-fill');
+    const endingCard = document.getElementById('ending-card');
 
     let photoIdx = 0;
     let useLayerA = true;
@@ -883,6 +944,13 @@
 
       useLayerA = !useLayerA;
       preloadPhoto(photoIdx);
+      restartSlideProgress();
+    }
+
+    function restartSlideProgress() {
+      slideProgressFill.classList.remove('running');
+      void slideProgressFill.offsetWidth;
+      slideProgressFill.classList.add('running');
     }
 
     function formatTime(sec) {
@@ -918,6 +986,7 @@
     function setPlayUI(playing) {
       iconPlay.classList.toggle('hidden', playing);
       iconPause.classList.toggle('hidden', !playing);
+      polaroidCard.classList.toggle('playing-glow', playing);
     }
 
     function startSlideshow() {
@@ -964,7 +1033,35 @@
     bgMusic.addEventListener('ended', () => {
       setPlayUI(false);
       audioStatus.textContent = 'Bitti';
+      endingCard.classList.remove('opacity-0', 'pointer-events-none');
     });
+
+    document.getElementById('btn-replay').addEventListener('click', () => {
+      endingCard.classList.add('opacity-0', 'pointer-events-none');
+      bgMusic.currentTime = 0;
+      lastLyricIdx = -1;
+      showPhoto(0);
+      startSlideshow();
+      bgMusic.play().then(() => {
+        setPlayUI(true);
+        audioStatus.textContent = 'Çalıyor';
+      }).catch(() => {});
+    });
+
+    // Touch Swipe Support on Polaroid Card (Mobile)
+    let touchStartX = 0;
+    polaroidCard.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    polaroidCard.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) showPhoto(photoIdx + 1);
+        else showPhoto(photoIdx - 1);
+        startSlideshow();
+      }
+    }, { passive: true });
 
     document.getElementById('btn-play-pause').addEventListener('click', () => {
       if (bgMusic.paused) {
