@@ -637,7 +637,7 @@
           ↻
         </button>
         <div id="photo-counter" class="px-3 py-1 rounded-full bg-white/10 border border-amber-200/25 text-amber-200 text-xs font-medium tabular-nums backdrop-blur-md">
-          1 / 64
+          1 / 63
         </div>
       </div>
     </header>
@@ -1078,6 +1078,72 @@
       const activeFg = useLayerA ? fgB : fgA;
       applyRotation(activeFg, photoIdx);
     });
+
+    function restartSlideProgress() {
+      slideProgressFill.classList.remove('running');
+      void slideProgressFill.offsetWidth;
+      slideProgressFill.classList.add('running');
+    }
+
+    function setPlayUI(isPlaying) {
+      iconPlay.classList.toggle('hidden', isPlaying);
+      iconPause.classList.toggle('hidden', !isPlaying);
+      polaroidCard.classList.toggle('playing-glow', isPlaying);
+    }
+
+    function startSlideshow() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => {
+        showPhoto(photoIdx + 1);
+      }, 4200);
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateLyricByTime(current, duration) {
+      const total = (isFinite(duration) && duration > 0) ? duration : FALLBACK_DURATION;
+      timeCurrentEl.textContent = formatTime(current);
+      timeTotalEl.textContent = formatTime(total);
+      seekBar.value = Math.min(100, (current / total) * 100);
+
+      let idx = 0;
+      for (let i = 0; i < lyrics.length; i++) {
+        if (current >= lyrics[i].t) idx = i;
+      }
+      if (idx !== lastLyricIdx) {
+        lastLyricIdx = idx;
+        lyricCurrentEl.textContent = lyrics[idx].text;
+        lyricNextEl.textContent = lyrics[idx + 1] ? lyrics[idx + 1].text : '✨ Gözlerinin sonsuzluğunda...';
+      }
+    }
+
+    function startFallbackTimer() {
+      if (lyricTimer) clearInterval(lyricTimer);
+      lyricTimer = setInterval(() => {
+        simTime += 0.25;
+        if (simTime >= FALLBACK_DURATION) {
+          clearInterval(lyricTimer);
+          lyricTimer = null;
+          setPlayUI(false);
+          audioStatus.textContent = 'Bitti';
+          endingCard.classList.remove('opacity-0', 'pointer-events-none');
+          return;
+        }
+        updateLyricByTime(simTime, FALLBACK_DURATION);
+      }, 250);
+    }
+
+    function startFinale() {
+      showScreen('finale');
+      showPhoto(0);
+      startSlideshow();
+      if (bgMusic.paused) {
+        startFallbackTimer();
       }
     }
 
