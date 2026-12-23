@@ -238,8 +238,121 @@
       justify-content: center;
       width: 100%;
       flex: 1;
-      padding: 0.5rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       min-height: 0;
+      perspective: 1000px;
+    }
+
+    /* 3D Stacked Cinematic Card Deck */
+    .polaroid-card {
+      position: relative;
+      width: min(84vw, 330px);
+      height: min(46vh, 410px);
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255, 217, 138, 0.75), rgba(245, 200, 107, 0.15), rgba(255, 255, 255, 0.45));
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.68),
+        0 0 36px rgba(245, 200, 107, 0.22);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+      touch-action: pan-y;
+    }
+    .polaroid-card::before,
+    .polaroid-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 1px solid rgba(245, 200, 107, 0.22);
+      background: rgba(13, 28, 61, 0.55);
+      backdrop-filter: blur(8px);
+      z-index: -1;
+      transition: transform 0.6s ease;
+    }
+    .polaroid-card::before {
+      transform: translate(10px, 8px) rotate(3.5deg) scale(0.96);
+    }
+    .polaroid-card::after {
+      transform: translate(-10px, 10px) rotate(-3deg) scale(0.94);
+    }
+    .polaroid-card.playing-glow {
+      animation: deckFloat 5.5s ease-in-out infinite, pulseGlow 3.2s ease-in-out infinite;
+    }
+    @keyframes deckFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-2deg); }
+      50% { transform: translateY(-8px) rotateY(2deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.68),
+          0 0 30px rgba(245, 200, 107, 0.24);
+      }
+      50% {
+        box-shadow:
+          0 34px 80px rgba(0, 0, 0, 0.72),
+          0 0 60px rgba(245, 200, 107, 0.5),
+          0 0 22px rgba(255, 217, 138, 0.35);
+      }
+    }
+    .slide-progress-track {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 12px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      z-index: 5;
+    }
+    .slide-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ffd98a, #ffffff);
+      border-radius: 999px;
+      box-shadow: 0 0 8px rgba(255, 217, 138, 0.9);
+    }
+    .slide-progress-fill.running {
+      animation: fillSlide 4.2s linear forwards;
+    }
+    @keyframes fillSlide {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .polaroid-img-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #071024;
+    }
+    .polaroid-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      image-orientation: from-image;
+      opacity: 0;
+      transform: scale(1.06) rotate(var(--img-rot, 0deg));
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-img.active {
+      opacity: 1;
+      transform: scale(1) rotate(var(--img-rot, 0deg));
+    }
+    .deck-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 2rem 1rem 0.9rem 1rem;
+      background: linear-gradient(to top, rgba(4, 9, 22, 0.88) 0%, rgba(4, 9, 22, 0) 100%);
+      z-index: 4;
+      pointer-events: none;
     }
 
     .polaroid-card {
@@ -519,23 +632,30 @@
         <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300/80">Özel Şarkın</p>
         <h3 class="font-romantic text-xl sm:text-2xl text-amber-100 italic leading-tight">Sevmeyi Öğrendiğim Kadın</h3>
       </div>
-      <div id="photo-counter" class="px-3 py-1 rounded-full bg-white/10 border border-amber-200/25 text-amber-200 text-xs font-medium tabular-nums backdrop-blur-md">
-        1 / 64
+      <div class="flex items-center gap-2">
+        <button id="btn-rotate" title="Fotoğrafı 90° Döndür" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-amber-200/25 text-amber-200 text-sm flex items-center justify-center backdrop-blur-md transition active:scale-90">
+          ↻
+        </button>
+        <div id="photo-counter" class="px-3 py-1 rounded-full bg-white/10 border border-amber-200/25 text-amber-200 text-xs font-medium tabular-nums backdrop-blur-md">
+          1 / 64
+        </div>
       </div>
     </header>
 
-    <!-- Floating Polaroid Memory Frame -->
+    <!-- 3D Cinematic Card Deck -->
     <div class="polaroid-wrap">
       <div id="polaroid-card" class="polaroid-card">
+        <div class="slide-progress-track">
+          <div id="slide-progress-fill" class="slide-progress-fill"></div>
+        </div>
         <div class="polaroid-img-box">
           <img id="fg-img-a" class="polaroid-img active" alt="Anımız" />
           <img id="fg-img-b" class="polaroid-img" alt="Anımız" />
-        </div>
-        <p class="font-romantic italic text-center text-[#3a2f1d] text-base mt-1.5 tracking-wide">
-          Derya &amp; Zeki • 04.05.2023
-        </p>
-        <div class="slide-progress-track">
-          <div id="slide-progress-fill" class="slide-progress-fill"></div>
+          <div class="deck-caption">
+            <p class="font-romantic italic text-center text-amber-100/95 text-base tracking-wide drop-shadow">
+              Derya &amp; Zeki • 04.05.2023
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -913,6 +1033,12 @@
     let simTime = 0;
     const FALLBACK_DURATION = 130;
     let lastLyricIdx = -1;
+    const photoRotations = {};
+
+    function applyRotation(el, idx) {
+      const deg = photoRotations[idx] || 0;
+      el.style.setProperty('--img-rot', `${deg}deg`);
+    }
 
     function preloadPhoto(idx) {
       const next = new Image();
@@ -931,6 +1057,7 @@
 
       bgIn.src = src;
       fgIn.src = src;
+      applyRotation(fgIn, photoIdx);
 
       // Restart Ken Burns animation cleanly
       bgIn.classList.remove('active');
@@ -946,80 +1073,11 @@
       restartSlideProgress();
     }
 
-    function restartSlideProgress() {
-      slideProgressFill.classList.remove('running');
-      void slideProgressFill.offsetWidth;
-      slideProgressFill.classList.add('running');
-    }
-
-    function formatTime(sec) {
-      if (!isFinite(sec)) return '0:00';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function updateLyricByTime(t, duration) {
-      const total = isFinite(duration) && duration > 0 ? duration : FALLBACK_DURATION;
-      timeCurrentEl.textContent = formatTime(t);
-      timeTotalEl.textContent = formatTime(total);
-      seekBar.value = Math.min(100, (t / total) * 100 || 0);
-
-      let found = 0;
-      for (let i = 0; i < lyrics.length; i++) {
-        if (t >= lyrics[i].t) found = i;
-      }
-      if (found !== lastLyricIdx) {
-        lastLyricIdx = found;
-        lyricCurrentEl.style.opacity = '0';
-        lyricCurrentEl.style.transform = 'translateY(6px)';
-        setTimeout(() => {
-          lyricCurrentEl.textContent = lyrics[found].text;
-          lyricNextEl.textContent = lyrics[found + 1] ? lyrics[found + 1].text : '✦ Mutlu Yıllar Sevgilim ✦';
-          lyricCurrentEl.style.opacity = '1';
-          lyricCurrentEl.style.transform = 'translateY(0)';
-        }, 180);
-      }
-    }
-
-    function setPlayUI(playing) {
-      iconPlay.classList.toggle('hidden', playing);
-      iconPause.classList.toggle('hidden', !playing);
-      polaroidCard.classList.toggle('playing-glow', playing);
-    }
-
-    function startSlideshow() {
-      if (slideTimer) clearInterval(slideTimer);
-      slideTimer = setInterval(() => showPhoto(photoIdx + 1), 4200);
-    }
-
-    function startFallbackTimer() {
-      if (lyricTimer) clearInterval(lyricTimer);
-      lyricTimer = setInterval(() => {
-        if (!bgMusic.paused && bgMusic.readyState >= 2) return;
-        simTime += 0.25;
-        if (simTime > FALLBACK_DURATION) simTime = 0;
-        updateLyricByTime(simTime, FALLBACK_DURATION);
-      }, 250);
-    }
-
-    function startFinale() {
-      showScreen('finale');
-      showPhoto(0);
-      startSlideshow();
-
-      if (!bgMusic.paused) {
-        setPlayUI(true);
-        audioStatus.textContent = 'Çalıyor';
-      } else {
-        bgMusic.play().then(() => {
-          setPlayUI(true);
-          audioStatus.textContent = 'Çalıyor';
-        }).catch(() => {
-          setPlayUI(false);
-          audioStatus.textContent = 'Oynat';
-          startFallbackTimer();
-        });
+    document.getElementById('btn-rotate').addEventListener('click', () => {
+      photoRotations[photoIdx] = ((photoRotations[photoIdx] || 0) + 90) % 360;
+      const activeFg = useLayerA ? fgB : fgA;
+      applyRotation(activeFg, photoIdx);
+    });
       }
     }
 
