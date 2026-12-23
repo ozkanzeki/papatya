@@ -22,7 +22,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #7dffd4}
 #clock{font-size:2.6rem;font-weight:700}
 #table{position:fixed;inset:0;z-index:1;overflow:hidden}
 .pol{position:absolute;width:min(46vw,230px);background:#fff;padding:8px 8px 30px;box-shadow:0 10px 24px #0006;transform:rotate(var(--r));animation:toss .7s cubic-bezier(.2,1.2,.4,1)}
-.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.pol canvas{display:block;width:100%}
+.hero{position:fixed;inset:0;margin:auto;z-index:5;max-width:82vw;max-height:62dvh;border:10px solid #fff;box-shadow:0 20px 50px #0008;pointer-events:none;animation:toss .5s}
 @keyframes toss{from{transform:translateY(-70vh) rotate(90deg) scale(1.4)}}
 .finale #flower,.finale h1{display:none}
 .finale main{justify-content:flex-end;pointer-events:none}
@@ -32,12 +33,12 @@ button:focus-visible,input:focus-visible{outline:3px solid #7dffd4}
 #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5d73,#ffd21f,#5fe08a,#4cc9ff,#c58cff)}
 dialog{border:0;background:none;margin:auto;text-align:center;max-width:94vw}
 dialog::backdrop{background:#0b0f3fee}
-dialog img{display:block;max-width:90vw;max-height:74dvh;margin:0 auto 12px}
+dialog canvas{display:block;max-width:90vw;max-height:74dvh;margin:0 auto 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="table"></div>
 <main><h1 id="title" aria-live="polite"></h1><div id="flower"><button id="core">Dokun</button></div><div id="panel"></div></main>
-<dialog id="zoom"><img alt="Anımız"><button class="b" id="rot">Döndür</button> <button class="b" id="close">Kapat</button></dialog>
+<dialog id="zoom"><button class="b" id="close">Kapat</button></dialog>
 <audio id="music" src="sarki.mp3" preload="auto"></audio>
 <script>
 const photos = [
@@ -55,29 +56,36 @@ const photos = [
       "kucuk/IMG_6294.JPG", "kucuk/IMG_6312.JPG", "kucuk/IMG_6315.JPG", "kucuk/IMG_6320.JPG",
       "kucuk/IMG_6342.JPG", "kucuk/IMG_6420.JPG", "kucuk/IMG_6514.JPG", "kucuk/IMG_6613.JPG",
       "kucuk/IMG_6953.JPG", "kucuk/IMG_6993.JPG", "kucuk/IMG_7138.JPG", "kucuk/IMG_7140.JPG",
-      "kucuk/IMG_7142.JPG", "kucuk/IMG_7146.JPG", "kucuk/IMG_7151.JPG", "kucuk/IMG_7204.jpg",
+      "kucuk/IMG_7142.JPG", "kucuk/IMG_7146.JPG", "kucuk/IMG_7151.JPG", 
       "kucuk/IMG_7204.JPG", "kucuk/IMG_7230.jpg", "kucuk/IMG_7320.jpg", "kucuk/IMG_7355.JPG"
     ];
 const lyrics = [
-      { t: 0, text: "Derya, sevilerek sevmeyi" },
-      { t: 7, text: "Ben senin yanında öğrendim" },
-      { t: 14, text: "Bir gülüşün yetti bana" },
-      { t: 21, text: "Kalbimi sana teslim ettim" },
-      { t: 28, text: "Derya, sevmeyi öğrendiğim kadın" },
-      { t: 35, text: "Gökkuşağının bütün renklerinde yüreğin" },
-      { t: 42, text: "Gülüşünde aşkın ta kendisi var" },
-      { t: 49, text: "Seni çok seviyorum sevgilim" },
-      { t: 56, text: "Mayısın dördünde o gün" },
-      { t: 63, text: "Kahvemizi yudumlarken" },
-      { t: 70, text: "Bir şans ver yüreğime dedim" },
-      { t: 77, text: "Tamam, deneyelim dedin" },
-      { t: 84, text: "Yüreğin bir papatya ki" },
-      { t: 91, text: "Gökkuşağı renklerinde" },
-      { t: 98, text: "Huzurun sonsuzluğunu yaşıyorum" },
-      { t: 105, text: "Yanı başında..." },
-      { t: 112, text: "Derya, sevmeyi öğrendiğim kadın" },
-      { t: 119, text: "Seni çok seviyorum sevgilim..." }
-    ];
+{t:0,text:"Derya, sevilerek sevmeyi"},
+{t:4.6,text:"Ben senin yanında öğrendim"},
+{t:9.3,text:"Bir gülüşün yetti bana"},
+{t:13.6,text:"Kalbimi sana teslim ettim"},
+{t:18.6,text:"Derya, sevmeyi öğrendiğim kadın"},
+{t:22.8,text:"Gökkuşağının bütün renklerinde yüreğin"},
+{t:27.5,text:"Gülüşünde aşkın ta kendisi var"},
+{t:33.2,text:"Seni çok seviyorum sevgilim"},
+{t:36.5,text:"Mayısın dördünde o gün"},
+{t:41.2,text:"Kahvemizi yudumlarken"},
+{t:45.7,text:"Bir şans ver yüreğime dedim"},
+{t:51.6,text:"Tamam, deneyelim dedin"},
+{t:55.1,text:"Derya, sevmeyi öğrendiğim kadın"},
+{t:60.3,text:"Gökkuşağının bütün renklerinde yüreğin"},
+{t:65,text:"Gülüşünde aşkın ta kendisi var"},
+{t:69.9,text:"Seni çok seviyorum sevgilim"},
+{t:73.1,text:"Yüreğin bir papatya ki"},
+{t:77.9,text:"Gökkuşağı renklerinde"},
+{t:82.3,text:"Huzurun sonsuzluğunu yaşıyorum"},
+{t:89.1,text:"Yanı başında"},
+{t:91.9,text:"Derya, sevmeyi öğrendiğim kadın"},
+{t:96.3,text:"Gökkuşağının bütün renklerinde yüreğin"},
+{t:101,text:"Gülüşünde aşkın ta kendisi var"},
+{t:106.3,text:"Seni çok seviyorum sevgilim"}
+];
+const ROT={"kucuk/IMG_5308.JPG":180,"kucuk/IMG_5365.JPG":180,"kucuk/IMG_5519.JPG":180,"kucuk/IMG_6041.JPG":180,"kucuk/IMG_6051.JPG":180,"kucuk/IMG_6104.JPG":180,"kucuk/IMG_6187.JPG":180,"kucuk/IMG_6225.JPG":180,"kucuk/IMG_6228.JPG":180,"kucuk/IMG_6265.JPG":180,"kucuk/IMG_6267.JPG":180,"kucuk/IMG_6285.JPG":180,"kucuk/IMG_6286.JPG":180,"kucuk/IMG_6320.JPG":180,"kucuk/IMG_6342.JPG":180,"kucuk/IMG_6514.JPG":180,"kucuk/IMG_6613.JPG":180,"kucuk/IMG_7355.JPG":180,"kucuk/IMG_5102.JPG":90,"kucuk/IMG_5335.JPG":90,"kucuk/IMG_5459.JPG":90,"kucuk/IMG_5517.JPG":90,"kucuk/IMG_5706.JPG":90,"kucuk/IMG_5709.JPG":90,"kucuk/IMG_5888.JPG":90,"kucuk/IMG_5980.JPG":90,"kucuk/IMG_6012.JPG":90,"kucuk/IMG_6054.JPG":90,"kucuk/IMG_6093.JPG":90,"kucuk/IMG_6096.JPG":90,"kucuk/IMG_6177.JPG":90,"kucuk/IMG_6229.JPG":90,"kucuk/IMG_6278.JPG":90,"kucuk/IMG_6294.JPG":90,"kucuk/IMG_6312.JPG":90,"kucuk/IMG_7204.jpg":90,"kucuk/IMG_7204.JPG":90,"kucuk/IMG_7230.jpg":90,"kucuk/IMG_6003.JPG":270,"kucuk/IMG_6420.JPG":270,"kucuk/IMG_7320.jpg":270};
 const $=s=>document.querySelector(s),title=$('#title'),panel=$('#panel'),core=$('#core'),music=$('#music'),table=$('#table');
 const petals=[...Array(12)].map((_,i)=>{const b=document.createElement('button');b.className='p';b.style.setProperty('--a',i*30+'deg');b.setAttribute('aria-label','Yaprak '+(i+1));$('#flower').append(b);return b});
 const say=(t,h='')=>{title.textContent=t;panel.innerHTML=h};
@@ -104,22 +112,32 @@ function lockFlower(){
  say('Yüreğin hangi çiçek gibi?','<div class="g">'+['Gül','Papatya','Lavanta','Orkide'].map(f=>`<button class="b">${f}</button>`).join('')+'</div><p id="hint"></p>');
  panel.querySelectorAll('.b').forEach(b=>b.onclick=()=>b.textContent==='Papatya'?fortune():wrong('Şarkını düşün.'));
 }
+function pic(src){
+ const c=document.createElement('canvas'),im=new Image();
+ im.onload=()=>{const a=ROT[src]||0,k=Math.min(1,900/Math.max(im.naturalWidth,im.naturalHeight)),w=im.naturalWidth*k,h=im.naturalHeight*k;
+  c.width=a%180?h:w;c.height=a%180?w:h;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(a*Math.PI/180);x.drawImage(im,-w/2,-h/2,w,h)};
+ im.src=src;c.setAttribute('role','img');c.setAttribute('aria-label','Anımız');return c;
+}
+function hero(i){
+ document.querySelector('.hero')?.remove();
+ const h=pic(photos[i%photos.length]);h.className='hero';document.body.append(h);
+ setTimeout(()=>{h.remove();toss(i)},1500);
+}
 function toss(i){
  const src=photos[i%photos.length],b=document.createElement('button');b.className='pol';b.style.border='0';
  b.style.cssText+=`left:${Math.random()*(innerWidth-Math.min(innerWidth*.46,230))}px;top:${Math.random()*innerHeight*.45}px;--r:${Math.random()*30-15}deg`;
- const im=new Image();im.src=src;im.alt='Anımız';im.onerror=()=>b.remove();b.append(im);
- b.onclick=()=>{const z=$('#zoom img');z.src=src;z.deg=0;z.style.transform='';$('#zoom').showModal()};
+ b.append(pic(src));
+ b.onclick=()=>{$('#zoom canvas')?.remove();$('#zoom').prepend(pic(src));$('#zoom').showModal()};
  table.append(b);if(table.children.length>14)table.firstChild.remove();
 }
 $('#close').onclick=()=>$('#zoom').close();
-$('#rot').onclick=()=>{const z=$('#zoom img');z.deg+=90;z.style.transform=`rotate(${z.deg}deg) scale(${z.deg%180?.75:1})`};
 let n=0;
 function fortune(){
  bloom(12);core.textContent='Kopar';
  say('Papatya falı zamanı. Yaprakları tek tek kopar.','<p id="hint">Bakalım ne çıkacak…</p>');
  const words=['Seviyorum','Çok seviyorum','Daha çok seviyorum','Hep seviyorum'];
  let left=12;
- const pluck=p=>{if(!p||p.classList.contains('off'))return;p.classList.add('off');title.textContent=words[(12-left)%4];toss(n++);
+ const pluck=p=>{if(!p||p.classList.contains('off'))return;p.classList.add('off');title.textContent=words[(12-left)%4];hero(n++);
   if(!--left){title.textContent='Bu falda “sevmiyor” yok.';music.play().catch(()=>{});setTimeout(finale,1800)}};
  petals.forEach(p=>p.onclick=()=>pluck(p));
  core.onclick=()=>pluck(petals.find(p=>!p.classList.contains('off')));
