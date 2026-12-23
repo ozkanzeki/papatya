@@ -35,11 +35,16 @@ dialog{border:0;background:none;margin:auto;text-align:center;max-width:94vw}
 dialog::backdrop{background:#0b0f3fee}
 dialog canvas{display:block;max-width:90vw;max-height:74dvh;margin:0 auto 12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#end{background:#fff;color:#221a63;border-radius:28px;padding:32px 24px;width:min(90vw,380px);box-shadow:0 0 0 6px #ffd21f}
+#end h2{font-size:2rem;line-height:1.2;margin-bottom:12px}
+#end p{font-size:1.2rem;margin-bottom:22px}
+#end[open]{animation:toss .8s}
 </style></head><body>
 <div id="table"></div>
 <main><h1 id="title" aria-live="polite"></h1><div id="flower"><button id="core">Dokun</button></div><div id="panel"></div></main>
 <dialog id="zoom"><button class="b" id="close">Kapat</button></dialog>
-<audio id="music" src="sarki.mp3" preload="auto"></audio>
+<dialog id="end"><h2>Mutlu Yıllar Sevgilim</h2><p>Gözlerinin sonsuzluğunda nice yıllarımız olsun Aşkım</p><button class="b" id="again">Baştan yaşayalım</button></dialog>
+<audio id="music" loop src="sarki.mp3" preload="auto"></audio>
 <script>
 const photos = [
       "kucuk/IMG_5089.JPG", "kucuk/IMG_5102.JPG", "kucuk/IMG_5108.JPG", "kucuk/IMG_5183.JPG",
@@ -148,10 +153,15 @@ function finale(){
  panel.innerHTML='<p id="lyric"></p><div id="bar"><i></i></div><button class="b" id="pp"></button>';
  const pp=$('#pp'),line=$('#lyric'),label=()=>pp.textContent=music.paused?'Şarkıyı çal':'Duraklat';
  line.textContent=lyrics[0].text;label();music.onplay=music.onpause=label;
- pp.onclick=()=>{if(music.ended){n=0;table.innerHTML='';line.textContent=lyrics[0].text}music.paused?music.play().catch(()=>line.textContent='Şarkı yüklenemedi.'):music.pause()};
+ let timer,done=false;
+ const close=()=>{done=true;clearInterval(timer);setTimeout(()=>{music.pause();$('#zoom').close();$('#end').showModal()},4000)};
+ const run=()=>{timer=setInterval(()=>{
+  if($('#zoom').open||(music.paused&&music.currentTime>0))return;
+  n<photos.length?toss(n++):close()},3200)};
+ const restart=()=>{done=false;n=0;table.innerHTML='';$('#end').close();music.currentTime=0;music.play().catch(label);run()};
+ $('#again').onclick=restart;
+ pp.onclick=()=>done?restart():music.paused?music.play().catch(()=>line.textContent='Şarkı yüklenemedi.'):music.pause();
  music.ontimeupdate=()=>{line.textContent=lyrics.filter(l=>l.t<=music.currentTime).pop().text;$('#bar i').style.width=(music.currentTime/music.duration*100||0)+'%'};
- music.onended=()=>{if(n<photos.length){music.play().catch(label);return}
-  line.textContent='Mutlu yıllar sevgilim. Gözlerinin sonsuzluğunda nice yıllarımız olsun.';pp.textContent='Baştan yaşayalım'};
- setInterval(()=>{const paused=music.paused&&music.currentTime>0;if(!$('#zoom').open&&!paused&&n<photos.length)toss(n++)},3200);
+ run();
 }
 </script></body></html>
