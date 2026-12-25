@@ -21,9 +21,12 @@ input[type=range]{width:100%;height:36px;accent-color:#ffd21f}
 button:focus-visible,input:focus-visible{outline:3px solid #7dffd4}
 #clock{font-size:2.6rem;font-weight:700}
 #table{position:fixed;inset:0;z-index:1;overflow:hidden}
-.pol{position:absolute;width:min(46vw,230px);background:#fff;padding:8px 8px 30px;box-shadow:0 10px 24px #0006;transform:rotate(var(--r));animation:toss .7s cubic-bezier(.2,1.2,.4,1)}
+.pol{position:absolute;width:min(46vw,230px);background:#fff;padding:8px;box-shadow:0 10px 24px #0006;transform:rotate(var(--r));animation:toss .7s cubic-bezier(.2,1.2,.4,1)}
 .pol canvas{display:block;width:100%}
-.hero{position:fixed;inset:0;margin:auto;z-index:5;max-width:82vw;max-height:62dvh;border:10px solid #fff;box-shadow:0 20px 50px #0008;pointer-events:none;animation:toss .5s}
+.pol small,.hero small{display:block;text-align:center;color:#221a63;font:700 .8rem "Shantell Sans";padding-top:6px}
+.hero canvas{display:block;max-width:78vw;max-height:56dvh;margin:auto}
+#zoom small{display:block;margin-bottom:10px;color:#fff;font-size:1rem}
+.hero{position:fixed;inset:0;margin:auto;z-index:5;width:fit-content;height:fit-content;background:#fff;padding:10px;box-shadow:0 20px 50px #0008;pointer-events:none;animation:toss .5s}
 @keyframes toss{from{transform:translateY(-70vh) rotate(90deg) scale(1.4)}}
 .finale #flower,.finale h1{display:none}
 .finale main{justify-content:flex-end;pointer-events:none}
@@ -44,7 +47,7 @@ dialog canvas{display:block;max-width:90vw;max-height:74dvh;margin:0 auto 12px}
 <main><h1 id="title" aria-live="polite"></h1><div id="flower"><button id="core">Dokun</button></div><div id="panel"></div></main>
 <dialog id="zoom"><button class="b" id="close">Kapat</button></dialog>
 <dialog id="end"><h2>Mutlu Yıllar Sevgilim</h2><p>Gözlerinin sonsuzluğunda nice yıllarımız olsun Aşkım</p><button class="b" id="again">Baştan yaşayalım</button></dialog>
-<audio id="music" loop src="sarki.mp3" preload="auto"></audio>
+<audio id="music" src="sarki.mp3" preload="auto"></audio>
 <script>
 const photos = [
       "kucuk/IMG_5089.JPG", "kucuk/IMG_5102.JPG", "kucuk/IMG_5108.JPG", "kucuk/IMG_5183.JPG",
@@ -90,6 +93,8 @@ const lyrics = [
 {t:101,text:"Gülüşünde aşkın ta kendisi var"},
 {t:106.3,text:"Seni çok seviyorum sevgilim"}
 ];
+const lyrics2=[{t:0,text:"Derya, sevilerek sevmeyi"},{t:4.7,text:"Ben senin yanında öğrendim"},{t:9.4,text:"Bir gülüşün yetti bana"},{t:14,text:"Kalbimi sana teslim ettim"},{t:18.7,text:"Derya, sevmeyi öğrendiğim kadın"},{t:23,text:"Gökkuşağının bütün renklerinde yüreğin"},{t:29.5,text:"Gülüşünde aşkın ta kendisi var"},{t:34.3,text:"Seni çok seviyorum sevgilim"},{t:37.9,text:"Mayısın dördünde o gün"},{t:42.6,text:"Kahvemizi yudumlarken"},{t:47.4,text:"Bir şans ver yüreğime dedim"},{t:52.1,text:"Tamam, deneyelim dedin"},{t:57.4,text:"Derya, sevmeyi öğrendiğim kadın"},{t:62.5,text:"Gökkuşağının bütün renklerinde yüreğin"},{t:66.5,text:"Gülüşünde aşkın ta kendisi var"},{t:72.9,text:"Seni çok seviyorum sevgilim"},{t:76.4,text:"Yüreğin bir papatya ki"},{t:81.7,text:"Gökkuşağı renklerinde"},{t:86.3,text:"Huzurun sonsuzluğunu yaşıyorum"},{t:93,text:"Yanı başında"},{t:95.9,text:"Derya, sevmeyi öğrendiğim kadın"},{t:101,text:"Gökkuşağının bütün renklerinde yüreğin"},{t:106.6,text:"Gülüşünde aşkın ta kendisi var"},{t:111.3,text:"Seni çok seviyorum sevgilim"}];
+const DATES={"kucuk/IMG_5102.JPG": "29.01.2026", "kucuk/IMG_6420.JPG": "26.07.2026", "kucuk/IMG_6187.JPG": "25.07.2026", "kucuk/IMG_7320.jpg": "17.10.2026", "kucuk/IMG_6032.JPG": "25.07.2026", "kucuk/IMG_5108.JPG": "29.01.2026", "kucuk/IMG_6003.JPG": "24.07.2026", "kucuk/IMG_6229.JPG": "25.07.2026", "kucuk/IMG_6228.JPG": "25.07.2026", "kucuk/IMG_6315.JPG": "25.07.2026", "kucuk/IMG_6265.JPG": "25.07.2026", "kucuk/IMG_6267.JPG": "25.07.2026", "kucuk/IMG_5089.JPG": "29.01.2026", "kucuk/IMG_6041.JPG": "25.07.2026", "kucuk/IMG_6209.JPG": "25.07.2026", "kucuk/IMG_5459.JPG": "03.04.2026", "kucuk/IMG_6514.JPG": "26.07.2026", "kucuk/IMG_7151.JPG": "12.09.2026", "kucuk/IMG_6091.JPG": "25.07.2026", "kucuk/IMG_7355.JPG": "24.10.2026", "kucuk/IMG_6054.JPG": "25.07.2026", "kucuk/IMG_5335.JPG": "29.03.2026", "kucuk/IMG_6093.JPG": "25.07.2026", "kucuk/IMG_5183.JPG": "14.02.2026", "kucuk/IMG_5519.JPG": "11.04.2026", "kucuk/IMG_6993.JPG": "22.08.2026", "kucuk/IMG_7146.JPG": "12.09.2026", "kucuk/IMG_5709.JPG": "04.06.2026", "kucuk/IMG_6024.JPG": "25.07.2026", "kucuk/IMG_6030.JPG": "25.07.2026", "kucuk/IMG_5980.JPG": "24.07.2026", "kucuk/IMG_5527.JPG": "11.04.2026", "kucuk/IMG_6953.JPG": "22.08.2026", "kucuk/IMG_6613.JPG": "27.07.2026", "kucuk/IMG_5706.JPG": "04.06.2026", "kucuk/IMG_7140.JPG": "12.09.2026", "kucuk/IMG_6104.JPG": "25.07.2026", "kucuk/IMG_6225.JPG": "25.07.2026", "kucuk/IMG_6342.JPG": "25.07.2026", "kucuk/IMG_5303.JPG": "22.03.2026", "kucuk/IMG_7204.JPG": "26.09.2026", "kucuk/IMG_6312.JPG": "25.07.2026", "kucuk/IMG_5517.JPG": "11.04.2026", "kucuk/IMG_6012.JPG": "24.07.2026", "kucuk/IMG_6285.JPG": "25.07.2026", "kucuk/IMG_5888.JPG": "26.06.2026", "kucuk/IMG_6320.JPG": "25.07.2026", "kucuk/IMG_6051.JPG": "25.07.2026", "kucuk/IMG_6096.JPG": "25.07.2026", "kucuk/IMG_6118.JPG": "25.07.2026", "kucuk/IMG_6014.JPG": "24.07.2026", "kucuk/IMG_5828.JPG": "15.06.2026", "kucuk/IMG_7204.jpg": "26.09.2026", "kucuk/IMG_6286.JPG": "25.07.2026", "kucuk/IMG_5308.JPG": "22.03.2026", "kucuk/IMG_7142.JPG": "12.09.2026", "kucuk/IMG_5365.JPG": "29.03.2026", "kucuk/IMG_6177.JPG": "25.07.2026", "kucuk/IMG_7230.jpg": "26.09.2026"};
 const ROT={"kucuk/IMG_5308.JPG":180,"kucuk/IMG_5365.JPG":180,"kucuk/IMG_5519.JPG":180,"kucuk/IMG_6041.JPG":180,"kucuk/IMG_6051.JPG":180,"kucuk/IMG_6104.JPG":180,"kucuk/IMG_6187.JPG":180,"kucuk/IMG_6225.JPG":180,"kucuk/IMG_6228.JPG":180,"kucuk/IMG_6265.JPG":180,"kucuk/IMG_6267.JPG":180,"kucuk/IMG_6285.JPG":180,"kucuk/IMG_6286.JPG":180,"kucuk/IMG_6320.JPG":180,"kucuk/IMG_6342.JPG":180,"kucuk/IMG_6514.JPG":180,"kucuk/IMG_6613.JPG":180,"kucuk/IMG_7355.JPG":180,"kucuk/IMG_5102.JPG":90,"kucuk/IMG_5335.JPG":90,"kucuk/IMG_5459.JPG":90,"kucuk/IMG_5517.JPG":90,"kucuk/IMG_5706.JPG":90,"kucuk/IMG_5709.JPG":90,"kucuk/IMG_5888.JPG":90,"kucuk/IMG_5980.JPG":90,"kucuk/IMG_6012.JPG":90,"kucuk/IMG_6054.JPG":90,"kucuk/IMG_6093.JPG":90,"kucuk/IMG_6096.JPG":90,"kucuk/IMG_6177.JPG":90,"kucuk/IMG_6229.JPG":90,"kucuk/IMG_6278.JPG":90,"kucuk/IMG_6294.JPG":90,"kucuk/IMG_6312.JPG":90,"kucuk/IMG_7204.jpg":90,"kucuk/IMG_7204.JPG":90,"kucuk/IMG_7230.jpg":90,"kucuk/IMG_6003.JPG":270,"kucuk/IMG_6420.JPG":270,"kucuk/IMG_7320.jpg":270};
 const $=s=>document.querySelector(s),title=$('#title'),panel=$('#panel'),core=$('#core'),music=$('#music'),table=$('#table');
 const petals=[...Array(12)].map((_,i)=>{const b=document.createElement('button');b.className='p';b.style.setProperty('--a',i*30+'deg');b.setAttribute('aria-label','Yaprak '+(i+1));$('#flower').append(b);return b});
@@ -124,16 +129,19 @@ function pic(src){
   c.width=a%180?h:w;c.height=a%180?w:h;const x=c.getContext('2d');x.translate(c.width/2,c.height/2);x.rotate(a*Math.PI/180);x.drawImage(im,-w/2,-h/2,w,h)};
  im.src=src;c.setAttribute('role','img');c.setAttribute('aria-label','Anımız');return c;
 }
+const shuffle=()=>{for(let i=photos.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[photos[i],photos[j]]=[photos[j],photos[i]]}};
+shuffle();
+const card=src=>{const t=document.createElement('small');t.textContent='Zeki & Derya'+(DATES[src]?' • '+DATES[src]:'');return [pic(src),t]};
 function hero(i){
  document.querySelector('.hero')?.remove();
- const h=pic(photos[i%photos.length]);h.className='hero';document.body.append(h);
+ const h=document.createElement('div');h.append(...card(photos[i%photos.length]));h.className='hero';document.body.append(h);
  setTimeout(()=>{h.remove();toss(i)},1500);
 }
 function toss(i){
  const src=photos[i%photos.length],b=document.createElement('button');b.className='pol';b.style.border='0';
  b.style.cssText+=`left:${Math.random()*(innerWidth-Math.min(innerWidth*.46,230))}px;top:${Math.random()*innerHeight*.45}px;--r:${Math.random()*30-15}deg`;
- b.append(pic(src));
- b.onclick=()=>{$('#zoom canvas')?.remove();$('#zoom').prepend(pic(src));$('#zoom').showModal()};
+ b.append(...card(src));
+ b.onclick=()=>{document.querySelectorAll('#zoom canvas,#zoom small').forEach(e=>e.remove());$('#zoom').prepend(...card(src));$('#zoom').showModal()};
  table.append(b);if(table.children.length>14)table.firstChild.remove();
 }
 $('#close').onclick=()=>$('#zoom').close();
@@ -153,15 +161,22 @@ function finale(){
  panel.innerHTML='<p id="lyric"></p><div id="bar"><i></i></div><button class="b" id="pp"></button>';
  const pp=$('#pp'),line=$('#lyric'),label=()=>pp.textContent=music.paused?'Şarkıyı çal':'Duraklat';
  line.textContent=lyrics[0].text;label();music.onplay=music.onpause=label;
- let timer,done=false;
- const close=()=>{done=true;clearInterval(timer);setTimeout(()=>{music.pause();$('#zoom').close();$('#end').showModal()},4000)};
- const run=()=>{timer=setInterval(()=>{
-  if($('#zoom').open||(music.paused&&music.currentTime>0))return;
-  n<photos.length?toss(n++):close()},3200)};
- const restart=()=>{done=false;n=0;table.innerHTML='';$('#end').close();music.currentTime=0;music.play().catch(label);run()};
+ const second=new Audio('sarki2.mp3');second.preload='metadata';
+ let trk=1,done=false,first=n,d1=music.duration;
+ const len2=()=>second.duration||d1;
+ const end=()=>{done=true;pp.textContent='Baştan yaşayalım';$('#zoom').close();$('#end').showModal()};
+ const restart=()=>{done=false;trk=1;n=first=0;shuffle();table.innerHTML='';$('#end').close();music.src='sarki.mp3';music.play().catch(label)};
  $('#again').onclick=restart;
  pp.onclick=()=>done?restart():music.paused?music.play().catch(()=>line.textContent='Şarkı yüklenemedi.'):music.pause();
- music.ontimeupdate=()=>{line.textContent=lyrics.filter(l=>l.t<=music.currentTime).pop().text;$('#bar i').style.width=(music.currentTime/music.duration*100||0)+'%'};
- run();
+ music.ontimeupdate=()=>{
+  if(trk===1&&music.duration)d1=music.duration;
+  if(!d1||done)return;
+  const now=(trk===1?0:d1)+music.currentTime,total=d1+len2();
+  line.textContent=(trk===2&&!second.error?lyrics2:lyrics).filter(l=>l.t<=music.currentTime).pop().text;
+  $('#bar i').style.width=Math.min(100,now/total*100)+'%';
+  const target=first+Math.ceil(Math.min(1,now/(total-5))*(photos.length-first));
+  if(n<target&&!$('#zoom').open)toss(n++);
+ };
+ music.onended=()=>{if(trk===2)return end();trk=2;music.src=second.error?'sarki.mp3':'sarki2.mp3';music.play().catch(label)};
 }
 </script></body></html>
