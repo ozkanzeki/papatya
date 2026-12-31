@@ -51,6 +51,10 @@ dialog canvas{display:block;max-width:90vw;max-height:74dvh;margin:0 auto 12px}
 #end h2{font-size:2rem;line-height:1.2;margin-bottom:12px}
 #end p{font-size:1.2rem;margin-bottom:22px}
 #end[open]{animation:toss .8s}
+#drift{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;transition:opacity 1.2s}
+#drift i{position:absolute;top:-12%;border-radius:50%;background:linear-gradient(#fff 45%,hsl(var(--h) 95% 74%));animation:fall linear infinite}
+#drift i.d{aspect-ratio:1;background:radial-gradient(circle,#ffd21f 24%,#0000 26%),repeating-conic-gradient(#fff 0 28deg,#0000 0 45deg)}
+@keyframes fall{to{transform:translate(var(--x),125vh) rotate(var(--r))}}
 </style></head><body>
 <div id="table"></div>
 <main><h1 id="title" aria-live="polite"></h1><div id="flower"><button id="core">Dokun</button></div><div id="panel"></div></main>
@@ -188,4 +192,11 @@ function finale(){
  };
  music.onended=()=>{if(trk===2)return end();trk=2;music.src=second.error?'sarki.mp3':'sarki2.mp3';music.play().catch(label)};
 }
+const drift=document.createElement('div');drift.id='drift';drift.setAttribute('aria-hidden','true');
+for(let i=0;i<34;i++){const e=document.createElement('i'),r=Math.random,w=10+r()*16,d=9+r()*10,f=i%7===0;
+ if(f)e.className='d';
+ e.style.cssText=`left:${r()*100}%;width:${f?w*2:w}px;${f?'':`height:${w*2.1}px;`}opacity:${.35+r()*.5};animation-duration:${d}s;animation-delay:${-r()*d}s;--h:${r()*360|0};--x:${r()*160-80}px;--r:${r()*720-360}deg`;
+ drift.append(e)}
+document.body.prepend(drift);
+core.addEventListener('click',()=>{drift.style.opacity=0;setTimeout(()=>drift.remove(),1300)},{once:true});
 </script></body></html>
